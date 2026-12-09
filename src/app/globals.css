@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #1a2538;
+    background-color: #fffbee;
+  }
+
+  body {
+    background-color: #fffbee;
+    color: #1a2538;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-coral px-6 py-3.5 text-sm font-bold text-white shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-coral-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-coral;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-blue px-6 py-3.5 text-sm font-bold text-white shadow-warm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-blue-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-blue/20 bg-white px-6 py-3 text-sm font-bold text-brand-blue transition-all duration-200 hover:border-brand-blue hover:bg-brand-blue-soft;
+  }
+
+  .section-badge {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand-coral-soft px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-coral-dark;
+  }
+}
