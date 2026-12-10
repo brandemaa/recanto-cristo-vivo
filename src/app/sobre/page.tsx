@@ -2,13 +2,30 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, Clock, Heart, ShieldCheck, Sun, Users } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { siteConfig } from "@/data/siteConfig";
+import { createPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd } from "@/lib/structuredData";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Quem Somos",
+  path: "/sobre",
   description:
     "Conheça a história do Recanto Cristo Vivo, atuando desde 1985 em Valparaíso de Goiás com missão, valores cristãos e cuidado diário de mais de 140 crianças.",
-};
+  keywords: [
+    "Quem somos Recanto Cristo Vivo",
+    "história Recanto Cristo Vivo",
+    "OSC desde 1985",
+    "Valparaíso de Goiás",
+    "Chácara Anhanguera C",
+  ],
+  image: {
+    url: "/images/fotos/convivencia-sorrisos.jpg",
+    width: 1600,
+    height: 1200,
+    alt: "Crianças sorrindo no Recanto Cristo Vivo",
+  },
+});
 
 const galleryPhotos = [
   {
@@ -46,6 +63,12 @@ const galleryPhotos = [
 export default function SobrePage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Quem Somos", path: "/sobre" },
+        ])}
+      />
       <section className="border-b border-brand-blue/10 bg-white py-14 sm:py-20">
         <div className="container-page grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-5">

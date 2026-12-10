@@ -8,22 +8,44 @@ import {
   PieChart,
   ShieldCheck,
 } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { buildWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 import {
   governanceFAQ,
   resourceAllocation,
   transparencyDocuments,
 } from "@/data/transparency";
+import { createPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd } from "@/lib/structuredData";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Portal da Transparência",
+  path: "/transparencia",
   description:
     "Dados oficiais da OSC Recanto Cristo Vivo (CNPJ 03.603.701/0001-03), destinação de recursos, estatuto, relatórios de atividades e prestação de contas.",
-};
+  keywords: [
+    "Portal da Transparência",
+    "Recanto Cristo Vivo CNPJ",
+    "prestação de contas OSC",
+    "governança terceiro setor",
+  ],
+  image: {
+    url: "/images/fotos/espaco-patio.jpg",
+    width: 1600,
+    height: 1200,
+    alt: "Pátio amplo e arborizado do Recanto Cristo Vivo em Valparaíso de Goiás",
+  },
+});
 
 export default function TransparenciaPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Portal da Transparência", path: "/transparencia" },
+        ])}
+      />
       <section className="border-b border-brand-blue/10 bg-white py-14 sm:py-20">
         <div className="container-page max-w-4xl text-center space-y-4">
           <span className="section-badge">

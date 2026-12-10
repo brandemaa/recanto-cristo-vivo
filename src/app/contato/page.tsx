@@ -1,17 +1,39 @@
 import type { Metadata } from "next";
 import { Clock, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { buildWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 import { ContactAndVolunteerForm } from "@/components/ContactAndVolunteerForm";
+import { createPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd } from "@/lib/structuredData";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contato e Visitas",
+  path: "/contato",
   description:
     "Entre em contato ou agende uma visita ao Recanto Cristo Vivo na Rua Amazonas, Qd. 02, Lt. 03, Chácara Anhanguera C, Valparaíso de Goiás - GO.",
-};
+  keywords: [
+    "contato Recanto Cristo Vivo",
+    "endereço Valparaíso de Goiás",
+    "telefone Recanto Cristo Vivo",
+    "agendar visita ONG",
+  ],
+  image: {
+    url: "/images/fotos/espaco-patio.jpg",
+    width: 1600,
+    height: 1200,
+    alt: "Sede do Recanto Cristo Vivo na Chácara Anhanguera C em Valparaíso de Goiás",
+  },
+});
 
 export default function ContatoPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Contato e Visitas", path: "/contato" },
+        ])}
+      />
       <section className="border-b border-brand-blue/10 bg-white py-14 sm:py-20">
         <div className="container-page max-w-4xl text-center space-y-4">
           <span className="section-badge">Venha nos Conhecer</span>

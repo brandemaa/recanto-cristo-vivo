@@ -6,6 +6,8 @@ export interface NewsArticle {
   isoDate: string;
   summary: string;
   coverImage: string;
+  coverWidth: number;
+  coverHeight: number;
   coverAlt: string;
   location: string;
   highlights: string[];
@@ -22,6 +24,8 @@ export const newsArticles: NewsArticle[] = [
     summary:
       "Edição especial com orientação para crianças, adolescentes e famílias sobre o uso consciente da tecnologia e os perigos nas redes sociais, com café da manhã, almoço e doações.",
     coverImage: "/images/eventos/palestra-tecnologia-julho.png",
+    coverWidth: 1080,
+    coverHeight: 1350,
     coverAlt:
       "Cartaz do evento Recanto da Comunidade com palestra sobre tecnologia e mídias sociais",
     location: "Rua Amazonas, Qd. 02, Lt. 03 — Chácara Anhanguera C, Valparaíso de Goiás",
@@ -45,6 +49,8 @@ export const newsArticles: NewsArticle[] = [
     summary:
       "Encontro com a assistente social Maria Yvelonia (Presidente da Pestalozzi de Valparaíso de Goiás) focado na proteção de crianças e adolescentes, acompanhado de refeições e doações.",
     coverImage: "/images/eventos/maio-laranja.png",
+    coverWidth: 1080,
+    coverHeight: 1350,
     coverAlt:
       "Material de divulgação da palestra Maio Laranja no Recanto Cristo Vivo",
     location: "Sede do Recanto Cristo Vivo — Valparaíso de Goiás",
@@ -68,6 +74,8 @@ export const newsArticles: NewsArticle[] = [
     summary:
       "Ação comunitária reuniu a Dra. Keylla Marinho e o Dr. Eliel de Carvalho para orientar nossas crianças sobre saúde bucal, além de distribuir cestas básicas, roupas e calçados.",
     coverImage: "/images/eventos/recanto-comunidade-abril.png",
+    coverWidth: 1753,
+    coverHeight: 2480,
     coverAlt:
       "Cartaz da ação Recanto da Comunidade de abril com palestra sobre saúde bucal",
     location: "Sede do Recanto Cristo Vivo — Valparaíso de Goiás",
@@ -91,6 +99,8 @@ export const newsArticles: NewsArticle[] = [
     summary:
       "Nosso programa de apadrinhamento mensal permite que qualquer pessoa garanta alimentação, reforço escolar, esportes e proteção diária para uma criança por apenas R$ 30/mês.",
     coverImage: "/images/eventos/campanha-amigo-da-crianca.png",
+    coverWidth: 1080,
+    coverHeight: 1350,
     coverAlt: "Cartaz oficial da campanha Seja um Amigo da Criança",
     location: "Valparaíso de Goiás — Adesão online ou via PIX",
     highlights: [

@@ -1,0 +1,94 @@
+name: Deploy para HostGator
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-hostgator-main
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build e envio por FTPS para HostGator
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar tipos TypeScript
+        run: npx tsc --noEmit
+
+      - name: Gerar exportação estática (out/)
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://recantocristovivo.com.br' }}
+        run: npm run build
+
+      - name: Conferir arquivos gerados e garantir .htaccess
+        run: |
+          if [ ! -f out/.htaccess ] && [ -f public/.htaccess ]; then
+            cp public/.htaccess out/.htaccess
+          fi
+          test -f out/index.html || { echo "::error::Arquivo out/index.html não foi gerado."; exit 1; }
+          test -f out/.htaccess || { echo "::error::Arquivo out/.htaccess está ausente."; exit 1; }
+          test -f out/api/contact.php || { echo "::error::Arquivo out/api/contact.php está ausente."; exit 1; }
+          test -f out/sitemap.xml || { echo "::error::Arquivo out/sitemap.xml não foi gerado."; exit 1; }
+          test -f out/robots.txt || { echo "::error::Arquivo out/robots.txt não foi gerado."; exit 1; }
+
+      - name: Validar Secrets e Variables do FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::error::Secrets FTP_SERVER, FTP_USERNAME e/ou FTP_PASSWORD não estão configurados. Cadastre-os em Settings > Secrets and variables > Actions > Repository secrets no GitHub."
+            exit 1
+          fi
+          case "$FTP_SERVER" in
+            ftp://* | ftps://* | http://* | https://*)
+              echo "::error::FTP_SERVER não deve incluir protocolo (ftp:// ou ftps://). Informe apenas o domínio ou IP do servidor (ex.: ftp.seudominio.com.br)."
+              exit 1
+              ;;
+          esac
+          if [ -n "$FTP_SERVER_DIR" ] && [ "${FTP_SERVER_DIR%/}" = "$FTP_SERVER_DIR" ]; then
+            echo "::error::A variable FTP_SERVER_DIR precisa terminar com barra '/', por exemplo: ./ ou public_html/."
+            exit 1
+          fi
+
+      - name: Publicar na HostGator via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ vars.FTP_PORT || '21' }}
+          protocol: ftps
+          security: ${{ vars.FTP_SECURITY || 'loose' }}
+          local-dir: ./out/
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          timeout: 120000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .well-known/**
+            cgi-bin/**
+            videos/**

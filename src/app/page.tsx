@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -17,6 +18,23 @@ import { newsArticles } from "@/data/news";
 import { AmigoDaCriancaPlans } from "@/components/AmigoDaCriancaPlans";
 import { PixDonationBox } from "@/components/PixDonationBox";
 import { VideoPlayerCard } from "@/components/VideoPlayerCard";
+import { createPageMetadata, DEFAULT_SOCIAL_TITLE } from "@/lib/seo";
+
+export const metadata: Metadata = createPageMetadata({
+  absoluteTitle: DEFAULT_SOCIAL_TITLE,
+  socialTitle: DEFAULT_SOCIAL_TITLE,
+  path: "/",
+  description:
+    "Desde 1985 em Valparaíso de Goiás, o Recanto Cristo Vivo atende mais de 140 crianças por dia com alimentação, reforço escolar, esportes e valores cristãos. Participe do Amigo da Criança ou doe via PIX.",
+  keywords: [
+    "Recanto Cristo Vivo",
+    "ONG Valparaíso de Goiás",
+    "Amigo da Criança",
+    "doação via PIX",
+    "projeto social crianças",
+    "Chácara Anhanguera C",
+  ],
+});
 
 export default function HomePage() {
   const latestNews = newsArticles.slice(0, 3);
@@ -33,7 +51,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 rounded-full border border-brand-blue/15 bg-white px-4 py-1.5 text-xs font-extrabold text-brand-blue shadow-sm">
               <Image
                 src="/brand/icone-coracao.png"
-                alt=""
+                alt="Ícone de coração do Recanto Cristo Vivo"
                 width={20}
                 height={20}
                 className="h-5 w-5 object-contain"
@@ -419,7 +437,9 @@ export default function HomePage() {
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs font-bold">
                       <span className="text-brand-coral-dark">{item.category}</span>
-                      <span className="text-brand-muted">{item.dateLabel}</span>
+                      <time dateTime={item.isoDate} className="text-brand-muted">
+                        {item.dateLabel}
+                      </time>
                     </div>
                     <h3 className="mt-2 font-display text-lg font-extrabold text-brand-blue group-hover:text-brand-coral-dark">
                       {item.title}

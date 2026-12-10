@@ -10,18 +10,35 @@ import {
   QrCode,
   Users,
 } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { siteConfig } from "@/data/siteConfig";
 import { AmigoDaCriancaPlans } from "@/components/AmigoDaCriancaPlans";
 import { PixDonationBox } from "@/components/PixDonationBox";
 import { IncomeTaxSection } from "@/components/IncomeTaxSection";
 import { ContactAndVolunteerForm } from "@/components/ContactAndVolunteerForm";
 import { VideoPlayerCard } from "@/components/VideoPlayerCard";
+import { createPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd } from "@/lib/structuredData";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Como Ajudar",
+  path: "/como-ajudar",
   description:
     "Participe do programa Amigo da Criança (R$ 30/mês), doe via PIX (CNPJ 03.603.701/0001-03), destine seu Imposto de Renda, doe alimentos/roupas ou seja voluntário.",
-};
+  keywords: [
+    "como doar Recanto Cristo Vivo",
+    "Amigo da Criança",
+    "doação PIX CNPJ",
+    "destinar Imposto de Renda",
+    "voluntariado Valparaíso de Goiás",
+  ],
+  image: {
+    url: "/images/fotos/alimentacao-refeitorio.jpg",
+    width: 1600,
+    height: 1200,
+    alt: "Refeitório do Recanto Cristo Vivo com alimentação diária para crianças",
+  },
+});
 
 const quickNav = [
   { href: "#amigo-da-crianca", label: "Amigo da Criança", icon: Heart },
@@ -34,6 +51,12 @@ const quickNav = [
 export default function ComoAjudarPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Como Ajudar", path: "/como-ajudar" },
+        ])}
+      />
       {/* CABEÇALHO DA PÁGINA */}
       <section className="border-b border-brand-blue/10 bg-white py-14 sm:py-16">
         <div className="container-page max-w-4xl text-center space-y-5">

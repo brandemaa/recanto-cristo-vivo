@@ -2,17 +2,40 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, Heart, Users } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { projects } from "@/data/projects";
+import { createPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd } from "@/lib/structuredData";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Projetos e Oficinas",
+  path: "/projetos",
   description:
     "Alimentação diária, reforço escolar, cursos profissionalizantes, Karatê, Jiu-Jitsu, Futebol, Capoeira, recreação e ações comunitárias do Recanto Cristo Vivo.",
-};
+  keywords: [
+    "projetos sociais Valparaíso",
+    "oficinas esportivas crianças",
+    "reforço escolar ONG",
+    "alimentação infantil gratuita",
+    "Recanto da Comunidade",
+  ],
+  image: {
+    url: "/images/fotos/pedagogico-sala.jpg",
+    width: 1600,
+    height: 1200,
+    alt: "Sala de orientação pedagógica com crianças e professora no Recanto Cristo Vivo",
+  },
+});
 
 export default function ProjetosPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Projetos e Oficinas", path: "/projetos" },
+        ])}
+      />
       <section className="border-b border-brand-blue/10 bg-white py-14 sm:py-20">
         <div className="container-page max-w-4xl text-center space-y-4">
           <span className="section-badge">Nossas Frentes de Atuação</span>

@@ -2,17 +2,39 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { newsArticles } from "@/data/news";
+import { createPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbJsonLd } from "@/lib/structuredData";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Notícias e Eventos",
+  path: "/noticias",
   description:
     "Acompanhe as ações do Recanto da Comunidade, palestras educativas, campanhas sazonais e o programa Amigo da Criança em Valparaíso de Goiás.",
-};
+  keywords: [
+    "notícias Recanto Cristo Vivo",
+    "Recanto da Comunidade",
+    "eventos Valparaíso de Goiás",
+    "campanha Amigo da Criança",
+  ],
+  image: {
+    url: "/images/fotos/convivencia-roda.jpg",
+    width: 1600,
+    height: 1200,
+    alt: "Crianças reunidas em ação comunitária no Recanto Cristo Vivo",
+  },
+});
 
 export default function NoticiasPage() {
   return (
     <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Notícias e Eventos", path: "/noticias" },
+        ])}
+      />
       <section className="border-b border-brand-blue/10 bg-white py-14 sm:py-20">
         <div className="container-page max-w-4xl text-center space-y-4">
           <span className="section-badge">
@@ -53,7 +75,9 @@ export default function NoticiasPage() {
                     <span className="rounded-full bg-brand-coral-soft px-3 py-1 text-brand-coral-dark">
                       {article.category}
                     </span>
-                    <span className="text-brand-muted">{article.dateLabel}</span>
+                    <time dateTime={article.isoDate} className="text-brand-muted">
+                      {article.dateLabel}
+                    </time>
                   </div>
 
                   <h2 className="font-display text-2xl font-black text-brand-blue group-hover:text-brand-coral-dark">

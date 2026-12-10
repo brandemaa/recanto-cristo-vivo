@@ -4,7 +4,15 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { JsonLd } from "@/components/JsonLd";
 import { siteConfig } from "@/data/siteConfig";
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_ROBOTS,
+  DEFAULT_SOCIAL_TITLE,
+} from "@/lib/seo";
+import { SITE_URL, toAssetUrl, toCanonicalUrl } from "@/lib/site";
+import { buildGlobalGraphJsonLd } from "@/lib/structuredData";
 
 const fontDisplay = Nunito({
   subsets: ["latin"],
@@ -24,14 +32,16 @@ export const viewport: Viewport = {
   themeColor: "#FFFBEE",
 };
 
+const defaultDescription =
+  "Organização da Sociedade Civil que atua desde 1985 cuidando de mais de 140 crianças por dia em Valparaíso de Goiás com alimentação, educação, esportes e valores cristãos.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.contact.domain),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Recanto Cristo Vivo | Dignidade e Amor em Valparaíso de Goiás",
+    default: DEFAULT_SOCIAL_TITLE,
     template: "%s | Recanto Cristo Vivo",
   },
-  description:
-    "Organização da Sociedade Civil que atua desde 1985 cuidando de mais de 140 crianças por dia em Valparaíso de Goiás com alimentação, educação, esportes e valores cristãos.",
+  description: defaultDescription,
   keywords: [
     "Recanto Cristo Vivo",
     "ONG Valparaíso de Goiás",
@@ -41,20 +51,39 @@ export const metadata: Metadata = {
     "voluntariado Valparaíso",
     "transparência OSC",
   ],
+  authors: [{ name: siteConfig.name, url: toCanonicalUrl("/") }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  robots: DEFAULT_ROBOTS,
+  alternates: {
+    canonical: toCanonicalUrl("/"),
+  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: siteConfig.contact.domain,
+    url: toCanonicalUrl("/"),
     siteName: siteConfig.name,
     title: "Recanto Cristo Vivo | Dignidade e Amor desde 1985",
     description:
       "Mais de 140 crianças atendidas por dia e +10.000 refeições mensais em Valparaíso de Goiás. Seja um Amigo da Criança ou faça sua doação.",
     images: [
       {
-        url: "/images/fotos/hero-criancas.jpg",
-        width: 1200,
-        height: 900,
-        alt: "Crianças do Recanto Cristo Vivo em Valparaíso de Goiás",
+        url: toAssetUrl(DEFAULT_OG_IMAGE.url),
+        width: DEFAULT_OG_IMAGE.width,
+        height: DEFAULT_OG_IMAGE.height,
+        alt: DEFAULT_OG_IMAGE.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Recanto Cristo Vivo | Dignidade e Amor desde 1985",
+    description:
+      "Mais de 140 crianças atendidas por dia e +10.000 refeições mensais em Valparaíso de Goiás. Seja um Amigo da Criança ou faça sua doação.",
+    images: [
+      {
+        url: toAssetUrl(DEFAULT_OG_IMAGE.url),
+        alt: DEFAULT_OG_IMAGE.alt,
       },
     ],
   },
@@ -65,26 +94,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "NGO",
-    name: siteConfig.name,
-    url: siteConfig.contact.domain,
-    foundingDate: "1985",
-    taxID: siteConfig.cnpj,
-    description:
-      "Espaço socioassistencial sem fins lucrativos que atende crianças, adolescentes e famílias em situação de vulnerabilidade em Valparaíso de Goiás.",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Rua Amazonas, Qd. 02, Lt. 03, Chácara Anhanguera C",
-      addressLocality: "Valparaíso de Goiás",
-      addressRegion: "GO",
-      addressCountry: "BR",
-    },
-    telephone: "+55-62-99984-4541",
-    sameAs: [siteConfig.contact.instagramUrl],
-  };
-
   return (
     <html
       lang="pt-BR"
@@ -97,10 +106,7 @@ export default function RootLayout({
         >
           Pular para o conteúdo principal
         </a>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={buildGlobalGraphJsonLd()} />
         <Header />
         <main id="conteudo-principal" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}

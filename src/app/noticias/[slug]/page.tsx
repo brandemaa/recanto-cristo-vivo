@@ -3,7 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, CheckCircle2, Heart, MapPin } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { newsArticles } from "@/data/news";
+import { siteConfig } from "@/data/siteConfig";
+import { createPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildNewsArticleJsonLd,
+} from "@/lib/structuredData";
+
+export const dynamicParams = false;
 
 interface NewsDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -19,12 +28,38 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = newsArticles.find((item) => item.slug === slug);
   if (!article) {
-    return { title: "Notícia não encontrada" };
+    return createPageMetadata({
+      title: "Notícia não encontrada",
+      description: "O artigo solicitado não foi encontrado.",
+      path: "/noticias",
+      noIndex: true,
+    });
   }
-  return {
+
+  const publishedIso = `${article.isoDate}T09:00:00-03:00`;
+
+  return createPageMetadata({
     title: article.title,
     description: article.summary,
-  };
+    path: `/noticias/${article.slug}`,
+    type: "article",
+    keywords: [
+      article.category,
+      "Recanto Cristo Vivo",
+      "Recanto da Comunidade",
+      "Valparaíso de Goiás",
+    ],
+    publishedTime: publishedIso,
+    modifiedTime: publishedIso,
+    section: article.category,
+    authors: [siteConfig.name],
+    image: {
+      url: article.coverImage,
+      width: article.coverWidth,
+      height: article.coverHeight,
+      alt: article.coverAlt,
+    },
+  });
 }
 
 export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
@@ -37,6 +72,15 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
 
   return (
     <article className="py-12 sm:py-16">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Notícias e Eventos", path: "/noticias" },
+          { name: article.title, path: `/noticias/${article.slug}` },
+        ])}
+      />
+      <JsonLd data={buildNewsArticleJsonLd(article)} />
+
       <div className="container-page max-w-5xl space-y-8">
         <Link
           href="/noticias"
@@ -55,7 +99,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-brand-muted">
                   <Calendar className="h-3.5 w-3.5 text-brand-coral-dark" aria-hidden="true" />
-                  {article.dateLabel}
+                  <time dateTime={article.isoDate}>{article.dateLabel}</time>
                 </span>
               </div>
 

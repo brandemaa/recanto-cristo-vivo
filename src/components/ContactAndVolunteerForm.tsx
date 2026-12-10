@@ -248,7 +248,9 @@ export function ContactAndVolunteerForm({
     setFeedback("");
 
     try {
-      const res = await fetch("/api/contact", {
+      const endpoint =
+        process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || "/api/contact.php";
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -265,6 +267,15 @@ export function ContactAndVolunteerForm({
           website,
         }),
       });
+
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        setStatus("error");
+        setFeedback(
+          "O envio automático por e-mail está disponível no servidor publicado. Utilize o botão de WhatsApp abaixo para falar direto com nossa equipe."
+        );
+        return;
+      }
 
       const data = await res.json();
       if (!res.ok || !data.ok) {
