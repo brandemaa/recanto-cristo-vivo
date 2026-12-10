@@ -34,9 +34,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# heavy videos (local media assets)
-/public/videos/*.mp4
-
 # raw client assets & sensitive documents
 /assets/
 /Site.pdf

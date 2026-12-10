@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/siteConfig";
-import { toAssetUrl, toCanonicalUrl } from "@/lib/site";
+import { IS_TEST_DEPLOYMENT, toAssetUrl, toCanonicalUrl } from "@/lib/site";
 
 export interface SeoImage {
   url: string;
@@ -19,17 +19,28 @@ export const DEFAULT_OG_IMAGE: SeoImage = {
   alt: "Crianças uniformizadas sorrindo no pátio do Recanto Cristo Vivo",
 };
 
-export const DEFAULT_ROBOTS: Metadata["robots"] = {
-  index: true,
-  follow: true,
-  googleBot: {
-    index: true,
-    follow: true,
-    "max-video-preview": -1,
-    "max-image-preview": "large",
-    "max-snippet": -1,
-  },
-};
+export const DEFAULT_ROBOTS: Metadata["robots"] = IS_TEST_DEPLOYMENT
+  ? {
+      index: false,
+      follow: false,
+      nocache: true,
+      googleBot: {
+        index: false,
+        follow: false,
+        noimageindex: true,
+      },
+    }
+  : {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    };
 
 export interface PageMetadataOptions {
   title?: string;

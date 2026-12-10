@@ -23,7 +23,7 @@ export const newsArticles: NewsArticle[] = [
     isoDate: "2026-07-25",
     summary:
       "Edição especial com orientação para crianças, adolescentes e famílias sobre o uso consciente da tecnologia e os perigos nas redes sociais, com café da manhã, almoço e doações.",
-    coverImage: "/images/eventos/palestra-tecnologia-julho.png",
+    coverImage: "/images/eventos/palestra-tecnologia-julho.jpg",
     coverWidth: 1080,
     coverHeight: 1350,
     coverAlt:
@@ -48,7 +48,7 @@ export const newsArticles: NewsArticle[] = [
     isoDate: "2026-05-30",
     summary:
       "Encontro com a assistente social Maria Yvelonia (Presidente da Pestalozzi de Valparaíso de Goiás) focado na proteção de crianças e adolescentes, acompanhado de refeições e doações.",
-    coverImage: "/images/eventos/maio-laranja.png",
+    coverImage: "/images/eventos/maio-laranja.jpg",
     coverWidth: 1080,
     coverHeight: 1350,
     coverAlt:
@@ -73,9 +73,9 @@ export const newsArticles: NewsArticle[] = [
     isoDate: "2026-04-25",
     summary:
       "Ação comunitária reuniu a Dra. Keylla Marinho e o Dr. Eliel de Carvalho para orientar nossas crianças sobre saúde bucal, além de distribuir cestas básicas, roupas e calçados.",
-    coverImage: "/images/eventos/recanto-comunidade-abril.png",
-    coverWidth: 1753,
-    coverHeight: 2480,
+    coverImage: "/images/eventos/recanto-comunidade-abril.jpg",
+    coverWidth: 1200,
+    coverHeight: 1698,
     coverAlt:
       "Cartaz da ação Recanto da Comunidade de abril com palestra sobre saúde bucal",
     location: "Sede do Recanto Cristo Vivo — Valparaíso de Goiás",
@@ -98,7 +98,7 @@ export const newsArticles: NewsArticle[] = [
     isoDate: "2026-03-01",
     summary:
       "Nosso programa de apadrinhamento mensal permite que qualquer pessoa garanta alimentação, reforço escolar, esportes e proteção diária para uma criança por apenas R$ 30/mês.",
-    coverImage: "/images/eventos/campanha-amigo-da-crianca.png",
+    coverImage: "/images/eventos/campanha-amigo-da-crianca.jpg",
     coverWidth: 1080,
     coverHeight: 1350,
     coverAlt: "Cartaz oficial da campanha Seja um Amigo da Criança",
