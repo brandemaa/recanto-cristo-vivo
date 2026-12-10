@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Nunito, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
@@ -19,6 +19,10 @@ const fontSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#FFFBEE",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.contact.domain),
@@ -87,12 +91,20 @@ export default function RootLayout({
       className={`${fontDisplay.variable} ${fontSans.variable}`}
     >
       <body className="flex min-h-screen flex-col font-sans text-brand-ink">
+        <a
+          href="#conteudo-principal"
+          className="visually-hidden skip-link"
+        >
+          Pular para o conteúdo principal
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="conteudo-principal" tabIndex={-1} className="flex-1 focus:outline-none">
+          {children}
+        </main>
         <Footer />
         <FloatingWhatsApp />
       </body>

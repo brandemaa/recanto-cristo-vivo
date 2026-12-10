@@ -14,9 +14,9 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar com o Recanto Cristo Vivo pelo WhatsApp"
-      className="group fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-warm-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1FB858] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+      className="group fixed bottom-5 right-5 z-50 flex min-h-[48px] min-w-[48px] items-center justify-center gap-2.5 rounded-full bg-[#15803D] px-4 py-3 text-sm font-bold text-white shadow-warm-lg transition-all duration-200 motion-safe:hover:-translate-y-0.5 hover:bg-[#166534] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
     >
-      <MessageCircle className="h-5 w-5 fill-current" />
+      <MessageCircle className="h-5 w-5 fill-current" aria-hidden="true" />
       <span className="hidden sm:inline">Fale no WhatsApp</span>
     </a>
   );

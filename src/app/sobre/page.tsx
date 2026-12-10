@@ -76,6 +76,8 @@ export default function SobrePage() {
                   src="/images/fotos/convivencia-sorrisos.jpg"
                   alt="Crianças sorrindo no Recanto Cristo Vivo"
                   fill
+                  priority
+                  fetchPriority="high"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover"
                 />
@@ -112,8 +114,8 @@ export default function SobrePage() {
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <div className="rounded-3xl border border-brand-blue/10 bg-white p-7 shadow-warm">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-coral-soft text-brand-coral">
-                <Heart className="h-6 w-6" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-coral-soft text-brand-coral-dark">
+                <Heart className="h-6 w-6" aria-hidden="true" />
               </div>
               <h3 className="mt-4 font-display text-xl font-extrabold text-brand-blue">
                 Nossa Missão
@@ -127,7 +129,7 @@ export default function SobrePage() {
 
             <div className="rounded-3xl border border-brand-blue/10 bg-white p-7 shadow-warm">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-blue-soft text-brand-blue">
-                <Sun className="h-6 w-6" />
+                <Sun className="h-6 w-6" aria-hidden="true" />
               </div>
               <h3 className="mt-4 font-display text-xl font-extrabold text-brand-blue">
                 Nossa Visão
@@ -139,8 +141,8 @@ export default function SobrePage() {
             </div>
 
             <div className="rounded-3xl border border-brand-blue/10 bg-white p-7 shadow-warm">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-green-soft text-brand-green">
-                <ShieldCheck className="h-6 w-6" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-green-soft text-brand-green-dark">
+                <ShieldCheck className="h-6 w-6" aria-hidden="true" />
               </div>
               <h3 className="mt-4 font-display text-xl font-extrabold text-brand-blue">
                 Nossos Valores
@@ -160,7 +162,7 @@ export default function SobrePage() {
         <div className="container-page">
           <div className="max-w-2xl space-y-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-cream">
-              <Clock className="h-3.5 w-3.5 text-brand-coral" />
+              <Clock className="h-3.5 w-3.5 text-brand-coral-light" aria-hidden="true" />
               Rotina no Espaço Socioassistencial
             </span>
             <h2 className="font-display text-3xl font-black text-white sm:text-4xl">
@@ -195,7 +197,7 @@ export default function SobrePage() {
                 key={item.step}
                 className="rounded-3xl border border-white/15 bg-white/5 p-6"
               >
-                <span className="font-display text-3xl font-black text-brand-coral">
+                <span className="font-display text-3xl font-black text-brand-coral-light">
                   {item.step}
                 </span>
                 <h3 className="mt-2 font-display text-lg font-extrabold text-white">
@@ -211,12 +213,12 @@ export default function SobrePage() {
       </section>
 
       {/* GALERIA */}
-      <section className="py-16 sm:py-20">
+      <section className="below-fold-section py-16 sm:py-20">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-3">
               <span className="section-badge">
-                <Users className="h-3.5 w-3.5" />
+                <Users className="h-3.5 w-3.5" aria-hidden="true" />
                 Nossa Estrutura e Vivências
               </span>
               <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
@@ -252,8 +254,8 @@ export default function SobrePage() {
 
           <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-3xl border border-brand-blue/15 bg-white p-8 shadow-warm sm:flex-row">
             <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-coral-soft text-brand-coral">
-                <Award className="h-6 w-6" />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-coral-soft text-brand-coral-dark">
+                <Award className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
                 <h3 className="font-display text-xl font-extrabold text-brand-blue">
@@ -271,7 +273,7 @@ export default function SobrePage() {
               </Link>
               <Link href="/como-ajudar" className="btn-primary">
                 Quero Ajudar
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>

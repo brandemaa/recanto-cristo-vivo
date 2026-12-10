@@ -56,7 +56,7 @@ export default function HomePage() {
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link href="/como-ajudar#amigo-da-crianca" className="btn-primary">
-                <Heart className="h-4 w-4 fill-current" />
+                <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
                 Seja um Amigo da Criança
               </Link>
               <Link href="/como-ajudar#pix" className="btn-secondary">
@@ -69,11 +69,11 @@ export default function HomePage() {
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-semibold text-brand-muted">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-brand-coral" />
+                <MapPin className="h-4 w-4 text-brand-coral-dark" aria-hidden="true" />
                 Chácara Anhanguera C — Valparaíso de Goiás
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-brand-green" />
+                <ShieldCheck className="h-4 w-4 text-brand-green-dark" aria-hidden="true" />
                 OSC sem fins lucrativos • CNPJ {siteConfig.cnpj}
               </span>
             </div>
@@ -87,6 +87,7 @@ export default function HomePage() {
                   alt="Crianças uniformizadas sorrindo no pátio do Recanto Cristo Vivo"
                   fill
                   priority
+                  fetchPriority="high"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
@@ -106,7 +107,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="rounded-2xl border border-brand-blue/10 bg-white p-4 shadow-warm-lg sm:absolute sm:-bottom-6 sm:right-4 sm:max-w-[250px]">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-brand-coral">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-brand-coral-dark">
                     Campanha de 30
                   </p>
                   <p className="mt-1 font-display text-base font-extrabold text-brand-blue">
@@ -114,10 +115,10 @@ export default function HomePage() {
                   </p>
                   <Link
                     href="/como-ajudar#amigo-da-crianca"
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-brand-coral hover:underline"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-brand-coral-dark hover:underline"
                   >
                     Apadrinhar com R$ 30/mês
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -135,13 +136,13 @@ export default function HomePage() {
                 key={metric.label}
                 className="rounded-2xl border border-white/10 bg-white/5 p-5"
               >
-                <p className="font-display text-3xl font-black text-brand-coral sm:text-4xl">
+                <p className="font-display text-3xl font-black text-brand-coral-light sm:text-4xl">
                   {metric.value}
                 </p>
                 <p className="mt-1 font-display text-base font-extrabold text-white">
                   {metric.label}
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-brand-cream/80">
+                <p className="mt-1.5 text-xs leading-relaxed text-brand-cream/85">
                   {metric.detail}
                 </p>
               </div>
@@ -156,7 +157,7 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-3">
               <span className="section-badge">
-                <Sparkles className="h-3.5 w-3.5" />
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 Atendimento no Contraturno Escolar
               </span>
               <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
@@ -165,7 +166,7 @@ export default function HomePage() {
             </div>
             <Link href="/projetos" className="btn-outline self-start sm:self-auto">
               Ver todos os projetos
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -173,7 +174,7 @@ export default function HomePage() {
             {projects.map((project) => (
               <article
                 key={project.id}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-brand-blue/10 bg-white shadow-warm transition-all duration-200 hover:-translate-y-1 hover:shadow-warm-lg"
+                className="group flex flex-col overflow-hidden rounded-3xl border border-brand-blue/10 bg-white shadow-warm transition-all duration-200 motion-safe:hover:-translate-y-1 hover:shadow-warm-lg"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-brand-cream-dark">
                   <Image
@@ -181,7 +182,7 @@ export default function HomePage() {
                     alt={project.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold text-brand-blue shadow-sm backdrop-blur-sm">
                     {project.category}
@@ -193,7 +194,7 @@ export default function HomePage() {
                     <h3 className="font-display text-xl font-extrabold text-brand-blue">
                       {project.title}
                     </h3>
-                    <p className="mt-1 text-xs font-bold text-brand-coral">
+                    <p className="mt-1 text-xs font-bold text-brand-coral-dark">
                       {project.subtitle}
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-brand-muted">
@@ -203,10 +204,10 @@ export default function HomePage() {
 
                   <Link
                     href={`/projetos#${project.slug}`}
-                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-brand-coral"
+                    className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-blue hover:text-brand-coral-dark"
                   >
                     Saiba como funciona
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
               </article>
@@ -224,7 +225,7 @@ export default function HomePage() {
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6 space-y-4">
               <span className="section-badge">
-                <Heart className="h-3.5 w-3.5 fill-current" />
+                <Heart className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                 Apadrinhamento Mensal
               </span>
               <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
@@ -238,11 +239,11 @@ export default function HomePage() {
               </p>
               <div className="grid grid-cols-2 gap-3 pt-2 text-sm">
                 <div className="flex items-center gap-2.5 rounded-2xl bg-brand-cream p-3.5 font-semibold text-brand-blue">
-                  <Utensils className="h-5 w-5 shrink-0 text-brand-coral" />
+                  <Utensils className="h-5 w-5 shrink-0 text-brand-coral-dark" aria-hidden="true" />
                   3 refeições diárias
                 </div>
                 <div className="flex items-center gap-2.5 rounded-2xl bg-brand-cream p-3.5 font-semibold text-brand-blue">
-                  <BookOpen className="h-5 w-5 shrink-0 text-brand-coral" />
+                  <BookOpen className="h-5 w-5 shrink-0 text-brand-coral-dark" aria-hidden="true" />
                   Reforço e oficinas
                 </div>
               </div>
@@ -263,7 +264,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. DOAÇÃO PONTUAL VIA PIX + OUTRAS FORMAS DE APOIAR */}
-      <section className="py-16 sm:py-24">
+      <section className="below-fold-section py-16 sm:py-24">
         <div className="container-page space-y-10">
           <div className="mx-auto max-w-2xl text-center space-y-3">
             <span className="section-badge">Ajuda Imediata</span>
@@ -289,10 +290,10 @@ export default function HomePage() {
               </p>
               <Link
                 href="/como-ajudar#itens"
-                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral hover:underline"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral-dark hover:underline"
               >
                 Ver lista de necessidades
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
@@ -306,10 +307,10 @@ export default function HomePage() {
               </p>
               <Link
                 href="/como-ajudar#imposto-de-renda"
-                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral hover:underline"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral-dark hover:underline"
               >
                 Entender como funciona
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
@@ -323,10 +324,10 @@ export default function HomePage() {
               </p>
               <Link
                 href="/como-ajudar#voluntariado-empresas"
-                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral hover:underline"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral-dark hover:underline"
               >
                 Cadastrar interesse
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -334,7 +335,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. LIDERANÇA, PROPÓSITO E TRANSPARÊNCIA */}
-      <section className="bg-brand-cream-dark/60 py-16 sm:py-20">
+      <section className="below-fold-section bg-brand-cream-dark/60 py-16 sm:py-20">
         <div className="container-page grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <VideoPlayerCard
@@ -347,7 +348,7 @@ export default function HomePage() {
 
           <div className="lg:col-span-6 space-y-5">
             <span className="section-badge">
-              <Users className="h-3.5 w-3.5" />
+              <Users className="h-3.5 w-3.5" aria-hidden="true" />
               Quem Cuida da Obra
             </span>
             <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
@@ -360,12 +361,12 @@ export default function HomePage() {
               <strong>{siteConfig.foundedYear}</strong> para acolher famílias em
               vulnerabilidade com portas abertas e prestação de contas transparente.
             </p>
-            <blockquote className="rounded-2xl border-l-4 border-brand-coral bg-white p-5 text-sm italic text-brand-ink shadow-sm">
-              &ldquo;{siteConfig.verses.isaiah.text}&rdquo;
-              <footer className="mt-1.5 font-bold not-italic text-brand-blue">
-                — {siteConfig.verses.isaiah.reference}
-              </footer>
-            </blockquote>
+            <figure className="rounded-2xl border-l-4 border-brand-coral-cta bg-white p-5 text-sm italic text-brand-ink shadow-sm">
+              <blockquote>&ldquo;{siteConfig.verses.isaiah.text}&rdquo;</blockquote>
+              <figcaption className="mt-1.5 font-bold not-italic text-brand-blue">
+                — <cite className="not-italic">{siteConfig.verses.isaiah.reference}</cite>
+              </figcaption>
+            </figure>
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Link href="/sobre" className="btn-secondary">
@@ -380,12 +381,12 @@ export default function HomePage() {
       </section>
 
       {/* 7. ÚLTIMAS NOTÍCIAS E EVENTOS */}
-      <section className="py-16 sm:py-20">
+      <section className="below-fold-section py-16 sm:py-20">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-3">
               <span className="section-badge">
-                <Calendar className="h-3.5 w-3.5" />
+                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 Recanto da Comunidade
               </span>
               <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
@@ -394,7 +395,7 @@ export default function HomePage() {
             </div>
             <Link href="/noticias" className="btn-outline self-start sm:self-auto">
               Ver todas as notícias
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
@@ -403,7 +404,7 @@ export default function HomePage() {
               <Link
                 key={item.slug}
                 href={`/noticias/${item.slug}`}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-brand-blue/10 bg-white shadow-warm transition-all hover:-translate-y-1 hover:shadow-warm-lg"
+                className="group flex flex-col overflow-hidden rounded-3xl border border-brand-blue/10 bg-white shadow-warm transition-all motion-safe:hover:-translate-y-1 hover:shadow-warm-lg"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-cream-dark">
                   <Image
@@ -411,16 +412,16 @@ export default function HomePage() {
                     alt={item.coverAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    className="object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-6">
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs font-bold">
-                      <span className="text-brand-coral">{item.category}</span>
+                      <span className="text-brand-coral-dark">{item.category}</span>
                       <span className="text-brand-muted">{item.dateLabel}</span>
                     </div>
-                    <h3 className="mt-2 font-display text-lg font-extrabold text-brand-blue group-hover:text-brand-coral">
+                    <h3 className="mt-2 font-display text-lg font-extrabold text-brand-blue group-hover:text-brand-coral-dark">
                       {item.title}
                     </h3>
                     <p className="mt-2 line-clamp-3 text-sm text-brand-muted">
@@ -429,7 +430,7 @@ export default function HomePage() {
                   </div>
                   <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-brand-blue">
                     Ler detalhes
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
               </Link>

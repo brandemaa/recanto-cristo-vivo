@@ -16,7 +16,7 @@ export default function NoticiasPage() {
       <section className="border-b border-brand-blue/10 bg-white py-14 sm:py-20">
         <div className="container-page max-w-4xl text-center space-y-4">
           <span className="section-badge">
-            <Calendar className="h-3.5 w-3.5" />
+            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
             Mural de Ações e Campanhas
           </span>
           <h1 className="font-display text-4xl font-black text-brand-blue sm:text-5xl">
@@ -35,7 +35,7 @@ export default function NoticiasPage() {
             <Link
               key={article.slug}
               href={`/noticias/${article.slug}`}
-              className="group flex flex-col overflow-hidden rounded-3xl border border-brand-blue/10 bg-white shadow-warm transition-all duration-200 hover:-translate-y-1 hover:shadow-warm-lg"
+              className="group flex flex-col overflow-hidden rounded-3xl border border-brand-blue/10 bg-white shadow-warm transition-all duration-200 motion-safe:hover:-translate-y-1 hover:shadow-warm-lg"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-brand-cream-dark">
                 <Image
@@ -43,7 +43,7 @@ export default function NoticiasPage() {
                   alt={article.coverAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  className="object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-105"
                 />
               </div>
 
@@ -56,7 +56,7 @@ export default function NoticiasPage() {
                     <span className="text-brand-muted">{article.dateLabel}</span>
                   </div>
 
-                  <h2 className="font-display text-2xl font-black text-brand-blue group-hover:text-brand-coral">
+                  <h2 className="font-display text-2xl font-black text-brand-blue group-hover:text-brand-coral-dark">
                     {article.title}
                   </h2>
 
@@ -67,12 +67,12 @@ export default function NoticiasPage() {
 
                 <div className="mt-6 flex items-center justify-between border-t border-brand-blue/10 pt-4 text-xs font-bold">
                   <span className="inline-flex items-center gap-1.5 text-brand-muted truncate max-w-[70%]">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-brand-coral" />
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-brand-coral-dark" aria-hidden="true" />
                     Valparaíso de Goiás
                   </span>
                   <span className="inline-flex items-center gap-1 text-brand-blue">
                     Ler mais
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
               </div>

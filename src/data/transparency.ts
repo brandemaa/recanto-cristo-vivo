@@ -21,6 +21,7 @@ export interface ResourceAllocationItem {
   percentage: number;
   description: string;
   colorClass: string;
+  fillColor: string;
 }
 
 export const resourceAllocation: ResourceAllocationItem[] = [
@@ -29,7 +30,8 @@ export const resourceAllocation: ResourceAllocationItem[] = [
     percentage: 42,
     description:
       "Insumos para mais de 10.000 refeições mensais (café da manhã, almoço e lanche) e cestas básicas.",
-    colorClass: "bg-brand-coral",
+    colorClass: "bg-brand-coral-cta",
+    fillColor: "#C8452E",
   },
   {
     label: "Educação, Esportes e Equipe Pedagógica",
@@ -37,20 +39,23 @@ export const resourceAllocation: ResourceAllocationItem[] = [
     description:
       "Educadores, materiais escolares, oficinas culturais, uniformes e atividades esportivas.",
     colorClass: "bg-brand-blue",
+    fillColor: "#1F458C",
   },
   {
     label: "Estrutura, Manutenção e Utilidades",
     percentage: 16,
     description:
       "Energia, água, gás de cozinha, limpeza, higiene e manutenção da sede em Valparaíso de Goiás.",
-    colorClass: "bg-brand-green",
+    colorClass: "bg-brand-green-dark",
+    fillColor: "#2B6D2E",
   },
   {
     label: "Gestão, Contabilidade e Prestação de Contas",
     percentage: 8,
     description:
       "Obrigações legais, contabilidade da OSC, documentação institucional e transparência.",
-    colorClass: "bg-amber-500",
+    colorClass: "bg-amber-700",
+    fillColor: "#B45309",
   },
 ];
 

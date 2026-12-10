@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 
 interface VideoPlayerCardProps {
@@ -19,11 +19,37 @@ export function VideoPlayerCard({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [hasStarted, setHasStarted] = useState(false);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || hasStarted) return;
+
+    if (Object.hasOwn(HTMLMediaElement.prototype, "loading")) return;
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          if (!video.poster && poster) {
+            video.poster = poster;
+          }
+          obs.unobserve(video);
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [hasStarted, poster]);
+
   const handleStart = () => {
     setHasStarted(true);
-    setTimeout(() => {
-      videoRef.current?.play().catch(() => {});
-    }, 50);
+    const video = videoRef.current;
+    if (!video) return;
+    if (!video.poster && poster) {
+      video.poster = poster;
+    }
+    video.play().catch(() => {});
   };
 
   return (
@@ -33,12 +59,15 @@ export function VideoPlayerCard({
           ref={videoRef}
           src={src}
           poster={poster}
+          width={1280}
+          height={720}
           controls={hasStarted}
           preload="none"
           playsInline
           aria-label={title}
           className="h-full w-full object-cover"
           onPlay={() => setHasStarted(true)}
+          {...({ loading: "lazy" } as Record<string, string>)}
         />
 
         {!hasStarted && (
@@ -46,16 +75,16 @@ export function VideoPlayerCard({
             type="button"
             onClick={handleStart}
             aria-label={`Reproduzir vídeo: ${title}`}
-            className="group absolute inset-0 flex flex-col items-center justify-center bg-brand-blue/45 p-6 text-center text-white transition hover:bg-brand-blue/35"
+            className="group absolute inset-0 flex flex-col items-center justify-center bg-brand-blue/50 p-6 text-center text-white transition hover:bg-brand-blue/40"
           >
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-coral text-white shadow-warm-lg transition-transform duration-200 group-hover:scale-110 sm:h-20 sm:w-20">
-              <Play className="ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8" />
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-coral-cta text-white shadow-warm-lg transition-transform duration-200 motion-safe:group-hover:scale-110 sm:h-20 sm:w-20">
+              <Play className="ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8" aria-hidden="true" />
             </span>
             <span className="mt-4 font-display text-lg font-extrabold drop-shadow sm:text-xl">
               {title}
             </span>
             {caption && (
-              <span className="mt-1 max-w-md text-xs text-brand-cream/90 sm:text-sm">
+              <span className="mt-1 max-w-md text-xs text-brand-cream/95 sm:text-sm">
                 {caption}
               </span>
             )}

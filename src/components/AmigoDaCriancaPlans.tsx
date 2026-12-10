@@ -1,16 +1,85 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, Check, Heart, MessageCircle, Sparkles, X } from "lucide-react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+  AlertCircle,
+  ArrowRight,
+  Check,
+  Heart,
+  MessageCircle,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { buildWhatsAppUrl, siteConfig, SponsorshipPlan } from "@/data/siteConfig";
+import { copyTextToClipboard, dedupeLiveMessage } from "@/lib/clipboard";
+import {
+  attachClosedByFallback,
+  closeTopLayerDialog,
+  supportsTopLayerExit,
+} from "@/lib/dialog";
 
 export function AmigoDaCriancaPlans() {
+  const customAmountId = useId();
+  const modalTitleId = useId();
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastAnnouncementRef = useRef("");
+
   const [customAmount, setCustomAmount] = useState<string>("150");
   const [selectedPlan, setSelectedPlan] = useState<{
     name: string;
     amountLabel: string;
   } | null>(null);
-  const [copiedPix, setCopiedPix] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
+  const [copyAnnouncement, setCopyAnnouncement] = useState("");
+
+  const closeModal = useCallback(() => {
+    void closeTopLayerDialog(dialogRef.current);
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const handleClose = () => {
+      dialog.returnValue = "";
+      setSelectedPlan(null);
+      setCopyState("idle");
+      setCopyAnnouncement("");
+    };
+
+    const handleCancel = (event: Event) => {
+      if (!supportsTopLayerExit()) {
+        event.preventDefault();
+        void closeTopLayerDialog(dialog);
+      }
+    };
+
+    dialog.addEventListener("close", handleClose);
+    dialog.addEventListener("cancel", handleCancel);
+    const cleanupFallback = attachClosedByFallback(dialog, () => {
+      void closeTopLayerDialog(dialog);
+    });
+
+    return () => {
+      dialog.removeEventListener("close", handleClose);
+      dialog.removeEventListener("cancel", handleCancel);
+      cleanupFallback();
+    };
+  }, []);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (selectedPlan && dialog && !dialog.open) {
+      dialog.showModal();
+    }
+  }, [selectedPlan]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const handleSelectPlan = (plan: SponsorshipPlan) => {
     if (plan.gatewayUrl) {
@@ -32,13 +101,18 @@ export function AmigoDaCriancaPlans() {
   };
 
   const handleCopyPix = async () => {
-    try {
-      await navigator.clipboard.writeText(siteConfig.pix.keyRaw);
-      setCopiedPix(true);
-      setTimeout(() => setCopiedPix(false), 2500);
-    } catch {
-      setCopiedPix(false);
-    }
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    const ok = await copyTextToClipboard(siteConfig.pix.keyRaw);
+    setCopyState(ok ? "copied" : "error");
+    const msg = ok
+      ? "Chave PIX CNPJ copiada para a área de transferência."
+      : "Não foi possível copiar a chave PIX automaticamente.";
+    setCopyAnnouncement(dedupeLiveMessage(msg, lastAnnouncementRef));
+
+    copyTimerRef.current = setTimeout(() => {
+      setCopyState("idle");
+      setCopyAnnouncement("");
+    }, 2600);
   };
 
   return (
@@ -51,13 +125,13 @@ export function AmigoDaCriancaPlans() {
               key={plan.id}
               className={`relative flex flex-col justify-between rounded-3xl p-6 transition-all duration-200 ${
                 isHighlight
-                  ? "border-2 border-brand-coral bg-white shadow-warm-lg ring-4 ring-brand-coral/10"
-                  : "border border-brand-blue/15 bg-white shadow-warm hover:-translate-y-1"
+                  ? "border-2 border-brand-coral-cta bg-white shadow-warm-lg ring-4 ring-brand-coral/10"
+                  : "border border-brand-blue/15 bg-white shadow-warm motion-safe:hover:-translate-y-1"
               }`}
             >
               {plan.badge && (
-                <span className="absolute -top-3.5 left-6 inline-flex items-center gap-1 rounded-full bg-brand-coral px-3.5 py-1 text-xs font-extrabold text-white shadow">
-                  <Sparkles className="h-3 w-3" />
+                <span className="absolute -top-3.5 left-6 inline-flex items-center gap-1 rounded-full bg-brand-coral-cta px-3.5 py-1 text-xs font-extrabold text-white shadow">
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
                   {plan.badge}
                 </span>
               )}
@@ -73,7 +147,7 @@ export function AmigoDaCriancaPlans() {
                   </span>
                   <span className="text-sm font-semibold text-brand-muted">/mês</span>
                 </div>
-                <p className="mt-1 text-xs font-bold text-brand-coral">
+                <p className="mt-1 text-xs font-bold text-brand-coral-dark">
                   {plan.dailyEquivalent}
                 </p>
                 <p className="mt-4 text-sm leading-relaxed text-brand-muted">
@@ -88,8 +162,12 @@ export function AmigoDaCriancaPlans() {
                   isHighlight ? "btn-primary" : "btn-secondary"
                 }`}
               >
-                <Heart className="h-4 w-4 fill-current" />
+                <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
                 Quero apadrinhar
+                <span className="visually-hidden">
+                  {" "}
+                  no plano {plan.name}, R$ {plan.amount} por mês
+                </span>
               </button>
             </div>
           );
@@ -104,23 +182,30 @@ export function AmigoDaCriancaPlans() {
               Defina quanto seu coração desejar contribuir todo mês
             </p>
 
-            <label className="mt-4 block">
-              <span className="text-xs font-bold text-brand-blue">
+            <div className="mt-4">
+              <label
+                htmlFor={customAmountId}
+                className="block text-xs font-bold text-brand-blue"
+              >
                 Valor mensal (R$)
-              </span>
-              <div className="mt-1.5 flex items-center rounded-2xl border border-brand-blue/20 bg-white px-4 py-2.5 focus-within:border-brand-coral">
-                <span className="mr-2 text-sm font-bold text-brand-muted">R$</span>
+              </label>
+              <div className="mt-1.5 flex items-center rounded-2xl border border-brand-blue/25 bg-white px-4 py-2.5 focus-within:border-brand-blue focus-within:ring-2 focus-within:ring-brand-blue/25">
+                <span className="mr-2 text-sm font-bold text-brand-muted" aria-hidden="true">
+                  R$
+                </span>
                 <input
+                  id={customAmountId}
+                  name="customAmount"
                   type="number"
+                  inputMode="numeric"
                   min={10}
                   step={5}
                   value={customAmount}
                   onChange={(e) => setCustomAmount(e.target.value)}
-                  className="w-full bg-transparent font-display text-2xl font-black text-brand-blue outline-none"
-                  aria-label="Valor mensal personalizado em reais"
+                  className="w-full bg-transparent font-display text-2xl font-black text-brand-blue focus:outline-none"
                 />
               </div>
-            </label>
+            </div>
 
             <p className="mt-4 text-sm leading-relaxed text-brand-muted">
               Contribuições mensais dão previsibilidade para manter alimentação, oficinas
@@ -134,35 +219,36 @@ export function AmigoDaCriancaPlans() {
             className="btn-outline mt-6 w-full"
           >
             Contribuir todo mês
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {selectedPlan && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-brand-ink/60 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="amigo-modal-title"
-        >
-          <div className="relative w-full max-w-lg rounded-3xl bg-white p-6 shadow-warm-lg sm:p-8">
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={modalTitleId}
+        className="modern-dialog m-auto w-[min(calc(100dvw-2rem),32rem)] rounded-3xl border-0 bg-white p-6 text-brand-ink shadow-warm-lg sm:p-8"
+        {...({ closedby: "any" } as Record<string, string>)}
+      >
+        {selectedPlan && (
+          <div className="relative">
             <button
               type="button"
-              onClick={() => setSelectedPlan(null)}
+              autoFocus
+              onClick={closeModal}
               aria-label="Fechar janela"
-              className="absolute right-4 top-4 rounded-full p-2 text-brand-muted hover:bg-brand-cream hover:text-brand-blue"
+              className="absolute -right-2 -top-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-brand-muted hover:bg-brand-cream hover:text-brand-blue"
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
 
             <span className="section-badge">Programa Amigo da Criança</span>
-            <h3
-              id="amigo-modal-title"
-              className="mt-3 font-display text-2xl font-extrabold text-brand-blue"
+            <h2
+              id={modalTitleId}
+              className="mt-3 pr-10 font-display text-2xl font-extrabold text-brand-blue"
             >
               {selectedPlan.name} — {selectedPlan.amountLabel}
-            </h3>
+            </h2>
             <p className="mt-2 text-sm leading-relaxed text-brand-muted">
               Que alegria ter você ao lado das nossas crianças! Escolha abaixo como
               prefere ativar sua contribuição mensal:
@@ -177,7 +263,7 @@ export function AmigoDaCriancaPlans() {
                 rel="noopener noreferrer"
                 className="btn-primary w-full justify-center"
               >
-                <MessageCircle className="h-4 w-4 fill-current" />
+                <MessageCircle className="h-4 w-4 fill-current" aria-hidden="true" />
                 Ativar assinatura / carnê pelo WhatsApp
               </a>
 
@@ -192,25 +278,35 @@ export function AmigoDaCriancaPlans() {
                   </strong>{" "}
                   ({siteConfig.pix.beneficiary})
                 </p>
-                <button
-                  type="button"
-                  onClick={handleCopyPix}
-                  className="mt-3 inline-flex items-center gap-2 rounded-full border border-brand-blue/20 bg-white px-4 py-2 text-xs font-bold text-brand-blue hover:bg-brand-blue-soft"
-                >
-                  {copiedPix ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-brand-green" />
-                      Chave PIX copiada!
-                    </>
-                  ) : (
-                    "Copiar chave CNPJ para PIX recorrente"
-                  )}
-                </button>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyPix}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-brand-blue/25 bg-white px-4 py-2 text-xs font-bold text-brand-blue hover:bg-brand-blue-soft"
+                  >
+                    {copyState === "copied" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-brand-green-dark" aria-hidden="true" />
+                        Chave PIX copiada!
+                      </>
+                    ) : copyState === "error" ? (
+                      <>
+                        <AlertCircle className="h-3.5 w-3.5 text-brand-coral-dark" aria-hidden="true" />
+                        Falha ao copiar — selecione o CNPJ acima
+                      </>
+                    ) : (
+                      "Copiar chave CNPJ para PIX recorrente"
+                    )}
+                  </button>
+                  <span role="status" className="visually-hidden">
+                    {copyAnnouncement}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </>
   );
 }

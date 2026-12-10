@@ -35,7 +35,9 @@ export default function ProjetosPage() {
               <article
                 id={project.slug}
                 key={project.id}
-                className="scroll-mt-24 overflow-hidden rounded-[2rem] border border-brand-blue/10 bg-white p-6 shadow-warm-lg sm:p-10"
+                className={`scroll-mt-24 overflow-hidden rounded-[2rem] border border-brand-blue/10 bg-white p-6 shadow-warm-lg sm:p-10 ${
+                  idx > 1 ? "below-fold-section" : ""
+                }`}
               >
                 <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
                   <div
@@ -64,11 +66,11 @@ export default function ProjetosPage() {
                         {project.category}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-brand-cream px-3.5 py-1 text-xs font-semibold text-brand-blue">
-                        <Clock className="h-3.5 w-3.5" />
+                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                         {project.schedule}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-brand-blue-soft px-3.5 py-1 text-xs font-semibold text-brand-blue">
-                        <Users className="h-3.5 w-3.5" />
+                        <Users className="h-3.5 w-3.5" aria-hidden="true" />
                         {project.ageRange}
                       </span>
                     </div>
@@ -76,7 +78,7 @@ export default function ProjetosPage() {
                     <h2 className="font-display text-2xl font-black text-brand-blue sm:text-3xl">
                       {project.title}
                     </h2>
-                    <p className="text-sm font-bold text-brand-coral">
+                    <p className="text-sm font-bold text-brand-coral-dark">
                       {project.subtitle}
                     </p>
 
@@ -92,7 +94,7 @@ export default function ProjetosPage() {
                           key={item}
                           className="flex items-start gap-2 rounded-xl bg-brand-cream/70 p-3 text-xs font-semibold text-brand-ink"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-green-dark" aria-hidden="true" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -103,7 +105,7 @@ export default function ProjetosPage() {
                         href="/como-ajudar#amigo-da-crianca"
                         className="btn-primary py-2.5 px-5 text-xs"
                       >
-                        <Heart className="h-3.5 w-3.5 fill-current" />
+                        <Heart className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                         Apoiar este projeto
                       </Link>
                       <Link
@@ -111,7 +113,7 @@ export default function ProjetosPage() {
                         className="btn-outline py-2.5 px-5 text-xs"
                       >
                         Quero ser voluntário aqui
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>

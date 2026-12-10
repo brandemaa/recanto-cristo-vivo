@@ -40,9 +40,9 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
       <div className="container-page max-w-5xl space-y-8">
         <Link
           href="/noticias"
-          className="inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:text-brand-coral"
+          className="inline-flex items-center gap-2 text-sm font-bold text-brand-blue hover:text-brand-coral-dark"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Voltar para Notícias e Eventos
         </Link>
 
@@ -54,7 +54,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
                   {article.category}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-brand-muted">
-                  <Calendar className="h-3.5 w-3.5 text-brand-coral" />
+                  <Calendar className="h-3.5 w-3.5 text-brand-coral-dark" aria-hidden="true" />
                   {article.dateLabel}
                 </span>
               </div>
@@ -64,7 +64,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
               </h1>
 
               <p className="flex items-center gap-1.5 text-xs font-semibold text-brand-muted">
-                <MapPin className="h-4 w-4 shrink-0 text-brand-coral" />
+                <MapPin className="h-4 w-4 shrink-0 text-brand-coral-dark" aria-hidden="true" />
                 {article.location}
               </p>
             </div>
@@ -90,7 +90,7 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
                       key={highlight}
                       className="flex items-start gap-2.5 text-sm text-brand-ink"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-green-dark" aria-hidden="true" />
                       <span>{highlight}</span>
                     </li>
                   ))}
@@ -106,6 +106,8 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
                   src={article.coverImage}
                   alt={article.coverAlt}
                   fill
+                  priority
+                  fetchPriority="high"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-top"
                 />
@@ -122,12 +124,12 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
               </p>
               <div className="flex flex-col gap-2.5">
                 <Link href="/como-ajudar#amigo-da-crianca" className="btn-primary">
-                  <Heart className="h-4 w-4 fill-current" />
+                  <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
                   Seja um Amigo da Criança
                 </Link>
                 <Link
                   href="/como-ajudar#pix"
-                  className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20"
                 >
                   Doar via PIX (CNPJ)
                 </Link>

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -26,7 +27,7 @@ export default function TransparenciaPage() {
       <section className="border-b border-brand-blue/10 bg-white py-14 sm:py-20">
         <div className="container-page max-w-4xl text-center space-y-4">
           <span className="section-badge">
-            <ShieldCheck className="h-3.5 w-3.5" />
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             Governança & Prestação de Contas
           </span>
           <h1 className="font-display text-4xl font-black text-brand-blue sm:text-5xl">
@@ -60,7 +61,7 @@ export default function TransparenciaPage() {
                 <p className="text-xs font-bold uppercase text-brand-muted">
                   CNPJ & Chave PIX Oficial
                 </p>
-                <p className="mt-1 font-mono text-base font-extrabold text-brand-coral">
+                <p className="mt-1 font-mono text-base font-extrabold text-brand-coral-dark">
                   {siteConfig.cnpj}
                 </p>
               </div>
@@ -104,7 +105,7 @@ export default function TransparenciaPage() {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <span className="section-badge">
-                  <PieChart className="h-3.5 w-3.5" />
+                  <PieChart className="h-3.5 w-3.5" aria-hidden="true" />
                   Distribuição Operacional
                 </span>
                 <h2 className="mt-2 font-display text-2xl font-black text-brand-blue sm:text-3xl">
@@ -118,25 +119,29 @@ export default function TransparenciaPage() {
             </div>
 
             <div className="mt-8 grid gap-5 md:grid-cols-2">
-              {resourceAllocation.map((item) => (
+              {resourceAllocation.map((item, idx) => (
                 <div
                   key={item.label}
                   className="rounded-2xl border border-brand-blue/10 bg-brand-cream/50 p-5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-base font-extrabold text-brand-blue">
+                    <h3
+                      id={`alloc-label-${idx}`}
+                      className="font-display text-base font-extrabold text-brand-blue"
+                    >
                       {item.label}
                     </h3>
-                    <span className="font-display text-xl font-black text-brand-coral">
+                    <span className="font-display text-xl font-black text-brand-coral-dark">
                       {item.percentage}%
                     </span>
                   </div>
-                  <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-brand-cream-dark">
-                    <div
-                      className={`h-full rounded-full ${item.colorClass}`}
-                      style={{ width: `${item.percentage}%` }}
-                    />
-                  </div>
+                  <progress
+                    className="modern-progress mt-3"
+                    max={100}
+                    value={item.percentage}
+                    aria-labelledby={`alloc-label-${idx}`}
+                    style={{ "--progress-fill": item.fillColor } as CSSProperties}
+                  />
                   <p className="mt-2.5 text-xs leading-relaxed text-brand-muted">
                     {item.description}
                   </p>
@@ -150,7 +155,7 @@ export default function TransparenciaPage() {
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <span className="section-badge">
-                  <FileText className="h-3.5 w-3.5" />
+                  <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                   Acervo Documental
                 </span>
                 <h2 className="mt-2 font-display text-2xl font-black text-brand-blue sm:text-3xl">
@@ -165,7 +170,7 @@ export default function TransparenciaPage() {
                 rel="noopener noreferrer"
                 className="btn-outline self-start sm:self-auto"
               >
-                <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                <MessageCircle className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
                 Solicitar pasta completa
               </a>
             </div>
@@ -181,7 +186,7 @@ export default function TransparenciaPage() {
                       <span className="rounded-full bg-brand-blue-soft px-3 py-1 text-brand-blue">
                         {doc.category}
                       </span>
-                      <span className="text-brand-coral">{doc.year}</span>
+                      <span className="text-brand-coral-dark">{doc.year}</span>
                     </div>
                     <h3 className="mt-3 font-display text-lg font-extrabold text-brand-blue">
                       {doc.title}
@@ -210,7 +215,7 @@ export default function TransparenciaPage() {
                         rel="noopener noreferrer"
                         className="btn-outline w-full py-2.5 text-xs"
                       >
-                        <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
+                        <MessageCircle className="h-3.5 w-3.5 text-[#15803D]" aria-hidden="true" />
                         Solicitar cópia via Secretaria
                       </a>
                     )}
@@ -221,27 +226,34 @@ export default function TransparenciaPage() {
           </div>
 
           {/* FAQ DE TRANSPARÊNCIA */}
-          <div className="rounded-3xl border border-brand-blue/15 bg-white p-6 shadow-warm-lg sm:p-10">
+          <section
+            aria-labelledby="faq-transparencia-heading"
+            className="modern-faq rounded-3xl border border-brand-blue/15 bg-white p-6 shadow-warm-lg sm:p-10"
+          >
             <div className="flex items-center gap-2.5">
-              <HelpCircle className="h-6 w-6 text-brand-coral" />
-              <h2 className="font-display text-2xl font-black text-brand-blue">
+              <HelpCircle className="h-6 w-6 text-brand-coral-dark" aria-hidden="true" />
+              <h2
+                id="faq-transparencia-heading"
+                className="font-display text-2xl font-black text-brand-blue"
+              >
                 Perguntas Frequentes sobre Transparência
               </h2>
             </div>
 
-            <div className="mt-6 grid gap-6 md:grid-cols-2">
-              {governanceFAQ.map((faq) => (
-                <div
+            <div className="mt-6 grid items-start gap-4 md:grid-cols-2">
+              {governanceFAQ.map((faq, idx) => (
+                <details
                   key={faq.question}
+                  open={idx === 0}
                   className="rounded-2xl border border-brand-blue/10 bg-brand-cream/50 p-5"
                 >
-                  <h3 className="font-display text-base font-extrabold text-brand-blue">
+                  <summary className="font-display text-base font-extrabold text-brand-blue">
                     {faq.question}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+                  </summary>
+                  <p className="mt-3 ps-7 text-sm leading-relaxed text-brand-muted">
                     {faq.answer}
                   </p>
-                </div>
+                </details>
               ))}
             </div>
 
@@ -253,7 +265,7 @@ export default function TransparenciaPage() {
                 Agendar visita presencial
               </Link>
             </div>
-          </div>
+          </section>
         </div>
       </section>
     </>

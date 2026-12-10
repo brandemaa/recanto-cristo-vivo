@@ -11,6 +11,7 @@ interface ContactPayload {
   companyName?: string;
   partnershipModel?: string;
   message?: string;
+  website?: string;
 }
 
 const TYPE_LABELS: Record<string, string> = {
@@ -23,6 +24,15 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as ContactPayload;
 
+    if (body.website?.trim()) {
+      return NextResponse.json({
+        ok: true,
+        emailDispatched: false,
+        message:
+          "Solicitação registrada! Para atendimento imediato, finalize enviando também pelo botão de WhatsApp ao lado.",
+      });
+    }
+
     const name = body.name?.trim();
     const email = body.email?.trim();
     const phone = body.phone?.trim();
@@ -34,6 +44,16 @@ export async function POST(request: Request) {
         {
           ok: false,
           error: "Preencha pelo menos seu nome, telefone/WhatsApp e mensagem.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "Informe um endereço de e-mail válido.",
         },
         { status: 400 }
       );

@@ -36,8 +36,8 @@ export default function ContatoPage() {
 
                 <div className="space-y-4 text-sm">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-coral-soft text-brand-coral">
-                      <MapPin className="h-5 w-5" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-coral-soft text-brand-coral-dark">
+                      <MapPin className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="font-bold text-brand-blue">Endereço</p>
@@ -46,7 +46,7 @@ export default function ContatoPage() {
                         href={siteConfig.address.mapsQueryUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1 inline-block text-xs font-bold text-brand-coral underline"
+                        className="mt-1 inline-block text-xs font-bold text-brand-coral-dark underline"
                       >
                         Abrir rota no Google Maps
                       </a>
@@ -55,7 +55,7 @@ export default function ContatoPage() {
 
                   <div className="flex items-start gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-blue-soft text-brand-blue">
-                      <Phone className="h-5 w-5" />
+                      <Phone className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div className="space-y-1">
                       <p className="font-bold text-brand-blue">Telefones & WhatsApp</p>
@@ -63,7 +63,7 @@ export default function ContatoPage() {
                         <a
                           key={phone.display}
                           href={phone.href}
-                          className="block text-brand-muted hover:text-brand-coral"
+                          className="block text-brand-muted hover:text-brand-coral-dark"
                         >
                           <strong className="text-brand-ink">{phone.display}</strong>{" "}
                           <span className="text-xs">({phone.label})</span>
@@ -73,8 +73,8 @@ export default function ContatoPage() {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green-soft text-brand-green">
-                      <Clock className="h-5 w-5" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-green-soft text-brand-green-dark">
+                      <Clock className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="font-bold text-brand-blue">
@@ -88,13 +88,13 @@ export default function ContatoPage() {
 
                   <div className="flex items-start gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-cream text-brand-blue">
-                      <Mail className="h-5 w-5" />
+                      <Mail className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="font-bold text-brand-blue">E-mail</p>
                       <a
                         href={`mailto:${siteConfig.contact.email}`}
-                        className="text-brand-muted hover:text-brand-coral break-all"
+                        className="text-brand-muted hover:text-brand-coral-dark break-all"
                       >
                         {siteConfig.contact.email}
                       </a>
@@ -102,8 +102,8 @@ export default function ContatoPage() {
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-coral-soft text-brand-coral">
-                      <Instagram className="h-5 w-5" />
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-coral-soft text-brand-coral-dark">
+                      <Instagram className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="font-bold text-brand-blue">Instagram Oficial</p>
@@ -111,7 +111,7 @@ export default function ContatoPage() {
                         href={siteConfig.contact.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-brand-coral hover:underline"
+                        className="font-semibold text-brand-coral-dark hover:underline"
                       >
                         {siteConfig.contact.instagramHandle}
                       </a>
@@ -127,7 +127,7 @@ export default function ContatoPage() {
                   rel="noopener noreferrer"
                   className="btn-primary w-full justify-center"
                 >
-                  <MessageCircle className="h-4 w-4 fill-current" />
+                  <MessageCircle className="h-4 w-4 fill-current" aria-hidden="true" />
                   Chamar no WhatsApp agora
                 </a>
               </div>

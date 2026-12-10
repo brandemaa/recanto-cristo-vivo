@@ -38,7 +38,7 @@ export default function ComoAjudarPage() {
       <section className="border-b border-brand-blue/10 bg-white py-14 sm:py-16">
         <div className="container-page max-w-4xl text-center space-y-5">
           <span className="section-badge">
-            <Heart className="h-3.5 w-3.5 fill-current" />
+            <Heart className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
             Cada gesto mantém o Recanto vivo
           </span>
           <h1 className="font-display text-4xl font-black text-brand-blue sm:text-5xl">
@@ -60,9 +60,9 @@ export default function ComoAjudarPage() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-brand-blue/15 bg-brand-cream px-4 py-2 text-xs font-extrabold text-brand-blue transition hover:border-brand-coral hover:bg-brand-coral-soft hover:text-brand-coral-dark"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-brand-blue/15 bg-brand-cream px-4 py-2 text-xs font-extrabold text-brand-blue transition hover:border-brand-coral-cta hover:bg-brand-coral-soft hover:text-brand-coral-dark"
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   {item.label}
                 </a>
               );
@@ -103,7 +103,7 @@ export default function ComoAjudarPage() {
       {/* 2. PIX & DADOS BANCÁRIOS */}
       <section
         id="pix"
-        className="scroll-mt-24 border-y border-brand-blue/10 bg-brand-cream-dark/50 py-16 sm:py-20"
+        className="below-fold-section scroll-mt-24 border-y border-brand-blue/10 bg-brand-cream-dark/50 py-16 sm:py-20"
       >
         <div className="container-page space-y-8">
           <div className="max-w-2xl space-y-3">
@@ -131,7 +131,7 @@ export default function ComoAjudarPage() {
                 Precisa de recibo de doação? Envie o comprovante para nosso WhatsApp{" "}
                 <strong>{siteConfig.contact.whatsappDisplay}</strong> ou confira os
                 documentos no{" "}
-                <Link href="/transparencia" className="text-brand-coral underline">
+                <Link href="/transparencia" className="text-brand-coral-dark underline">
                   Portal da Transparência
                 </Link>
                 .
@@ -151,12 +151,12 @@ export default function ComoAjudarPage() {
       </section>
 
       {/* 3. DOAÇÃO DE ITENS FÍSICOS */}
-      <section id="itens" className="scroll-mt-24 py-16 sm:py-20">
+      <section id="itens" className="below-fold-section scroll-mt-24 py-16 sm:py-20">
         <div className="container-page space-y-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-3">
               <span className="section-badge">
-                <Package className="h-3.5 w-3.5" />
+                <Package className="h-3.5 w-3.5" aria-hidden="true" />
                 Doações Materiais
               </span>
               <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
@@ -166,7 +166,7 @@ export default function ComoAjudarPage() {
 
             <div className="rounded-2xl border border-brand-blue/15 bg-white px-5 py-3.5 text-xs shadow-sm">
               <p className="flex items-center gap-1.5 font-extrabold text-brand-blue">
-                <MapPin className="h-4 w-4 text-brand-coral" />
+                <MapPin className="h-4 w-4 text-brand-coral-dark" aria-hidden="true" />
                 Ponto de Entrega
               </p>
               <p className="mt-1 text-brand-muted">{siteConfig.address.full}</p>
@@ -188,7 +188,7 @@ export default function ComoAjudarPage() {
                       key={item}
                       className="flex items-start gap-2.5 text-sm text-brand-muted"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-green" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-green-dark" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -202,7 +202,7 @@ export default function ComoAjudarPage() {
       {/* 4. IMPOSTO DE RENDA */}
       <section
         id="imposto-de-renda"
-        className="scroll-mt-24 border-y border-brand-blue/10 bg-brand-cream-dark/50 py-16 sm:py-20"
+        className="below-fold-section scroll-mt-24 border-y border-brand-blue/10 bg-brand-cream-dark/50 py-16 sm:py-20"
       >
         <div className="container-page">
           <IncomeTaxSection />
@@ -210,11 +210,11 @@ export default function ComoAjudarPage() {
       </section>
 
       {/* 5. VOLUNTARIADO E EMPRESAS */}
-      <section id="voluntariado-empresas" className="scroll-mt-24 py-16 sm:py-20">
+      <section id="voluntariado-empresas" className="below-fold-section scroll-mt-24 py-16 sm:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-5">
             <span className="section-badge">
-              <Building2 className="h-3.5 w-3.5" />
+              <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
               Mãos que Constroem Juntas
             </span>
             <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">

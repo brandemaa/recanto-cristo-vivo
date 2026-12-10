@@ -27,49 +27,49 @@ export function Footer() {
               Valparaíso de Goiás, levando dignidade, alimento, educação e amor a mais de
               140 crianças todos os dias.
             </p>
-            <blockquote className="rounded-2xl border border-white/15 bg-white/5 p-4 text-xs italic leading-relaxed text-brand-cream/90">
-              &ldquo;{siteConfig.verses.matthew.text}&rdquo;
-              <footer className="mt-1.5 font-semibold not-italic text-brand-coral">
-                — {siteConfig.verses.matthew.reference}
-              </footer>
-            </blockquote>
+            <figure className="rounded-2xl border border-white/15 bg-white/5 p-4 text-xs italic leading-relaxed text-brand-cream/90">
+              <blockquote>&ldquo;{siteConfig.verses.matthew.text}&rdquo;</blockquote>
+              <figcaption className="mt-1.5 font-semibold not-italic text-brand-coral-light">
+                — <cite className="not-italic">{siteConfig.verses.matthew.reference}</cite>
+              </figcaption>
+            </figure>
           </div>
 
           <div className="lg:col-span-2 space-y-4">
-            <h3 className="font-display text-base font-extrabold text-white">
+            <h2 className="font-display text-base font-extrabold text-white">
               Navegação
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm text-brand-cream/85">
               <li>
-                <Link href="/" className="hover:text-brand-coral transition-colors">
+                <Link href="/" className="hover:text-brand-coral-light transition-colors">
                   Início
                 </Link>
               </li>
               <li>
-                <Link href="/sobre" className="hover:text-brand-coral transition-colors">
+                <Link href="/sobre" className="hover:text-brand-coral-light transition-colors">
                   Quem Somos
                 </Link>
               </li>
               <li>
-                <Link href="/projetos" className="hover:text-brand-coral transition-colors">
+                <Link href="/projetos" className="hover:text-brand-coral-light transition-colors">
                   Projetos e Oficinas
                 </Link>
               </li>
               <li>
-                <Link href="/noticias" className="hover:text-brand-coral transition-colors">
+                <Link href="/noticias" className="hover:text-brand-coral-light transition-colors">
                   Notícias e Eventos
                 </Link>
               </li>
               <li>
                 <Link
                   href="/transparencia"
-                  className="hover:text-brand-coral transition-colors"
+                  className="hover:text-brand-coral-light transition-colors"
                 >
                   Transparência
                 </Link>
               </li>
               <li>
-                <Link href="/contato" className="hover:text-brand-coral transition-colors">
+                <Link href="/contato" className="hover:text-brand-coral-light transition-colors">
                   Contato e Visitas
                 </Link>
               </li>
@@ -77,14 +77,14 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-display text-base font-extrabold text-white">
+            <h2 className="font-display text-base font-extrabold text-white">
               Como Ajudar
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm text-brand-cream/85">
               <li>
                 <Link
                   href="/como-ajudar#amigo-da-crianca"
-                  className="hover:text-brand-coral transition-colors"
+                  className="hover:text-brand-coral-light transition-colors"
                 >
                   Programa Amigo da Criança
                 </Link>
@@ -92,7 +92,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/como-ajudar#pix"
-                  className="hover:text-brand-coral transition-colors"
+                  className="hover:text-brand-coral-light transition-colors"
                 >
                   Doação via PIX (CNPJ)
                 </Link>
@@ -100,7 +100,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/como-ajudar#itens"
-                  className="hover:text-brand-coral transition-colors"
+                  className="hover:text-brand-coral-light transition-colors"
                 >
                   Alimentos, Roupas e Materiais
                 </Link>
@@ -108,7 +108,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/como-ajudar#imposto-de-renda"
-                  className="hover:text-brand-coral transition-colors"
+                  className="hover:text-brand-coral-light transition-colors"
                 >
                   Destinar Imposto de Renda
                 </Link>
@@ -116,7 +116,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/como-ajudar#voluntariado-empresas"
-                  className="hover:text-brand-coral transition-colors"
+                  className="hover:text-brand-coral-light transition-colors"
                 >
                   Voluntariado e Empresas
                 </Link>
@@ -125,7 +125,7 @@ export function Footer() {
 
             <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 text-xs">
               <div className="flex items-center gap-2 font-bold text-white">
-                <ShieldCheck className="h-4 w-4 text-brand-coral" />
+                <ShieldCheck className="h-4 w-4 text-brand-coral-light" aria-hidden="true" />
                 Dados Oficiais & Chave PIX
               </div>
               <p className="mt-1 text-brand-cream/90">
@@ -138,16 +138,16 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-display text-base font-extrabold text-white">
+            <h2 className="font-display text-base font-extrabold text-white">
               Atendimento e Sede
-            </h3>
+            </h2>
             <ul className="space-y-3 text-sm text-brand-cream/85">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-coral" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-coral-light" aria-hidden="true" />
                 <span>{siteConfig.address.full}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-coral" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-coral-light" aria-hidden="true" />
                 <div className="space-y-1">
                   <a
                     href={buildWhatsAppUrl(
@@ -155,7 +155,7 @@ export function Footer() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block font-semibold text-white hover:text-brand-coral"
+                    className="block font-semibold text-white hover:text-brand-coral-light"
                   >
                     {siteConfig.contact.whatsappDisplay} (WhatsApp)
                   </a>
@@ -165,21 +165,21 @@ export function Footer() {
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-brand-coral" />
+                <Mail className="h-4 w-4 shrink-0 text-brand-coral-light" aria-hidden="true" />
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="hover:text-brand-coral transition-colors break-all"
+                  className="hover:text-brand-coral-light transition-colors break-all"
                 >
                   {siteConfig.contact.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Instagram className="h-4 w-4 shrink-0 text-brand-coral" />
+                <Instagram className="h-4 w-4 shrink-0 text-brand-coral-light" aria-hidden="true" />
                 <a
                   href={siteConfig.contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-brand-coral transition-colors"
+                  className="hover:text-brand-coral-light transition-colors"
                 >
                   {siteConfig.contact.instagramHandle}
                 </a>
@@ -188,7 +188,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-brand-cream/75 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-brand-cream/80 sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {siteConfig.name} — Organização da Sociedade
             Civil (CNPJ {siteConfig.cnpj}). Todos os direitos reservados.
