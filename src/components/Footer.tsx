@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Instagram, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { buildWhatsAppUrl, siteConfig } from "@/data/siteConfig";
 
 export function Footer() {
@@ -122,19 +122,6 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-
-            <div className="rounded-xl border border-white/15 bg-white/10 p-3.5 text-xs">
-              <div className="flex items-center gap-2 font-bold text-white">
-                <ShieldCheck className="h-4 w-4 text-brand-coral-light" aria-hidden="true" />
-                Dados Oficiais & Chave PIX
-              </div>
-              <p className="mt-1 text-brand-cream/90">
-                CNPJ:{" "}
-                <strong className="font-mono text-white">
-                  {siteConfig.cnpj}
-                </strong>
-              </p>
-            </div>
           </div>
 
           <div className="lg:col-span-3 space-y-4">

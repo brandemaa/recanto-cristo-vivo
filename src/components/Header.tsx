@@ -124,16 +124,10 @@ export function Header() {
           })}
         </nav>
 
-        <div className="hidden items-center gap-2.5 lg:flex">
-          <Link
-            href="/como-ajudar#amigo-da-crianca"
-            className="inline-flex min-h-[44px] items-center rounded-full border border-brand-blue/25 bg-white px-4 py-2.5 text-xs font-bold text-brand-blue transition hover:border-brand-blue hover:bg-brand-blue-soft"
-          >
-            Amigo da Criança
-          </Link>
-          <Link href="/como-ajudar#pix" className="btn-primary py-2.5 px-5 text-sm">
+        <div className="hidden items-center lg:flex">
+          <Link href="/como-ajudar" className="btn-primary py-2.5 px-5 text-sm">
             <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
-            Doe Agora
+            Doe Aqui
           </Link>
         </div>
 
@@ -202,21 +196,14 @@ export function Header() {
             </nav>
           </div>
 
-          <div className="mt-6 flex flex-col gap-2.5 border-t border-brand-blue/10 pt-5">
+          <div className="mt-6 border-t border-brand-blue/10 pt-5">
             <Link
-              href="/como-ajudar#amigo-da-crianca"
-              onClick={closeDrawer}
-              className="btn-outline w-full"
-            >
-              Seja Amigo da Criança (R$ 30/mês)
-            </Link>
-            <Link
-              href="/como-ajudar#pix"
+              href="/como-ajudar"
               onClick={closeDrawer}
               className="btn-primary w-full"
             >
               <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
-              Fazer Doação via PIX
+              Doe Aqui
             </Link>
           </div>
         </div>

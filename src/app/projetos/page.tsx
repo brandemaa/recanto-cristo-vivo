@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, Heart, Users } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Users } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { projects } from "@/data/projects";
 import { createPageMetadata } from "@/lib/seo";
@@ -123,14 +123,7 @@ export default function ProjetosPage() {
                       ))}
                     </ul>
 
-                    <div className="flex flex-wrap gap-3 pt-3">
-                      <Link
-                        href="/como-ajudar#amigo-da-crianca"
-                        className="btn-primary py-2.5 px-5 text-xs"
-                      >
-                        <Heart className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                        Apoiar este projeto
-                      </Link>
+                    <div className="pt-3">
                       <Link
                         href="/como-ajudar#voluntariado-empresas"
                         className="btn-outline py-2.5 px-5 text-xs"
@@ -144,6 +137,29 @@ export default function ProjetosPage() {
               </article>
             );
           })}
+        </div>
+
+        <div className="container-page mt-14">
+          <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-brand-blue/15 bg-white p-8 shadow-warm sm:flex-row sm:items-center">
+            <div className="max-w-2xl space-y-1.5">
+              <h2 className="font-display text-xl font-extrabold text-brand-blue sm:text-2xl">
+                Quer conhecer nossos projetos de perto?
+              </h2>
+              <p className="text-sm leading-relaxed text-brand-muted">
+                Recebemos visitas agendadas em nossa sede na Chácara Anhanguera C e também
+                contamos com uma página dedicada a quem deseja colaborar ou ser voluntário.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contato" className="btn-outline">
+                Agendar uma visita
+              </Link>
+              <Link href="/como-ajudar" className="btn-secondary">
+                Como colaborar
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </>

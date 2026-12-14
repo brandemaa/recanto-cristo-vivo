@@ -16,7 +16,6 @@ import { siteConfig } from "@/data/siteConfig";
 import { projects } from "@/data/projects";
 import { newsArticles } from "@/data/news";
 import { AmigoDaCriancaPlans } from "@/components/AmigoDaCriancaPlans";
-import { PixDonationBox } from "@/components/PixDonationBox";
 import { VideoPlayerCard } from "@/components/VideoPlayerCard";
 import { createPageMetadata, DEFAULT_SOCIAL_TITLE } from "@/lib/seo";
 
@@ -25,7 +24,7 @@ export const metadata: Metadata = createPageMetadata({
   socialTitle: DEFAULT_SOCIAL_TITLE,
   path: "/",
   description:
-    "Desde 1985 em Valparaíso de Goiás, o Recanto Cristo Vivo atende mais de 140 crianças por dia com alimentação, reforço escolar, esportes e valores cristãos. Participe do Amigo da Criança ou doe via PIX.",
+    "Desde 1985 em Valparaíso de Goiás, o Recanto Cristo Vivo acolhe diariamente mais de 140 crianças e adolescentes no contraturno escolar com alimentação completa, reforço pedagógico, esportes e valores cristãos.",
   keywords: [
     "Recanto Cristo Vivo",
     "ONG Valparaíso de Goiás",
@@ -73,12 +72,9 @@ export default function HomePage() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link href="/como-ajudar#amigo-da-crianca" className="btn-primary">
+              <Link href="/como-ajudar" className="btn-primary">
                 <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
-                Seja um Amigo da Criança
-              </Link>
-              <Link href="/como-ajudar#pix" className="btn-secondary">
-                Fazer Doação via PIX
+                Doe Aqui
               </Link>
               <Link href="/sobre" className="btn-outline">
                 Conheça nossa história
@@ -124,20 +120,16 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-brand-blue/10 bg-white p-4 shadow-warm-lg sm:absolute sm:-bottom-6 sm:right-4 sm:max-w-[250px]">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-brand-coral-dark">
-                    Campanha de 30
-                  </p>
-                  <p className="mt-1 font-display text-base font-extrabold text-brand-blue">
-                    Com R$ 1 por dia você protege uma infância
-                  </p>
-                  <Link
-                    href="/como-ajudar#amigo-da-crianca"
-                    className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-brand-coral-dark hover:underline"
-                  >
-                    Apadrinhar com R$ 30/mês
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
+                <div className="overflow-hidden rounded-2xl border-4 border-white bg-white shadow-warm-lg sm:absolute sm:-bottom-6 sm:right-4 sm:w-52">
+                  <div className="relative aspect-[4/3]">
+                    <Image
+                      src="/images/fotos/convivencia-sorrisos.jpg"
+                      alt="Crianças sorrindo em momento de convivência no Recanto Cristo Vivo"
+                      fill
+                      sizes="(max-width: 640px) 50vw, 220px"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
@@ -169,7 +161,53 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. O QUE OFERECEMOS */}
+      {/* 3. HISTÓRIA, LIDERANÇA E PROPÓSITO */}
+      <section className="below-fold-section bg-brand-cream-dark/60 py-16 sm:py-20">
+        <div className="container-page grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <VideoPlayerCard
+              src="/videos/doacao.mp4"
+              poster="/images/fotos/poster-doacao.jpg"
+              title="Um espaço de cuidado, afeto e transformação diária"
+              caption="Conheça de perto a rotina das nossas crianças e famílias em Valparaíso de Goiás."
+            />
+          </div>
+
+          <div className="lg:col-span-6 space-y-5">
+            <span className="section-badge">
+              <Users className="h-3.5 w-3.5" aria-hidden="true" />
+              Quem Cuida da Obra
+            </span>
+            <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
+              Amor, dignidade e compromisso conduzidos com seriedade
+            </h2>
+            <p className="text-base leading-relaxed text-brand-muted">
+              À frente do Recanto Cristo Vivo estão o{" "}
+              <strong className="text-brand-blue">{siteConfig.leaders.names}</strong>,
+              dando continuidade a uma obra iniciada em{" "}
+              <strong>{siteConfig.foundedYear}</strong> para acolher famílias em
+              vulnerabilidade com portas abertas e prestação de contas transparente.
+            </p>
+            <figure className="rounded-2xl border-l-4 border-brand-coral-cta bg-white p-5 text-sm italic text-brand-ink shadow-sm">
+              <blockquote>&ldquo;{siteConfig.verses.isaiah.text}&rdquo;</blockquote>
+              <figcaption className="mt-1.5 font-bold not-italic text-brand-blue">
+                — <cite className="not-italic">{siteConfig.verses.isaiah.reference}</cite>
+              </figcaption>
+            </figure>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link href="/sobre" className="btn-secondary">
+                Conhecer nossa história
+              </Link>
+              <Link href="/transparencia" className="btn-outline">
+                Portal da Transparência
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. O QUE OFERECEMOS */}
       <section className="py-16 sm:py-20">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -234,171 +272,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. PROGRAMA AMIGO DA CRIANÇA + VÍDEO */}
-      <section
-        id="amigo-da-crianca"
-        className="border-y border-brand-blue/10 bg-white py-16 sm:py-24"
-      >
-        <div className="container-page space-y-12">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6 space-y-4">
-              <span className="section-badge">
-                <Heart className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                Apadrinhamento Mensal
-              </span>
-              <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
-                Seja um <span className="text-brand-coral">Amigo da Criança</span>
-              </h2>
-              <p className="text-base leading-relaxed text-brand-muted">
-                O Recanto Cristo Vivo não possui fins lucrativos e não conta com
-                verba fixa. Cada prato de comida, aula de esporte e caderno escolar
-                só existem graças à fidelidade de pessoas que caminham conosco todos
-                os meses.
-              </p>
-              <div className="grid grid-cols-2 gap-3 pt-2 text-sm">
-                <div className="flex items-center gap-2.5 rounded-2xl bg-brand-cream p-3.5 font-semibold text-brand-blue">
-                  <Utensils className="h-5 w-5 shrink-0 text-brand-coral-dark" aria-hidden="true" />
-                  3 refeições diárias
-                </div>
-                <div className="flex items-center gap-2.5 rounded-2xl bg-brand-cream p-3.5 font-semibold text-brand-blue">
-                  <BookOpen className="h-5 w-5 shrink-0 text-brand-coral-dark" aria-hidden="true" />
-                  Reforço e oficinas
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <VideoPlayerCard
-                src="/videos/amigo-da-crianca.mp4"
-                poster="/images/fotos/poster-amigo.jpg"
-                title="Conheça o programa Amigo da Criança"
-                caption="Assista ao vídeo e veja como R$ 1 por dia transforma o presente de uma criança."
-              />
-            </div>
-          </div>
-
-          <AmigoDaCriancaPlans />
-        </div>
-      </section>
-
-      {/* 5. DOAÇÃO PONTUAL VIA PIX + OUTRAS FORMAS DE APOIAR */}
-      <section className="below-fold-section py-16 sm:py-24">
-        <div className="container-page space-y-10">
-          <div className="mx-auto max-w-2xl text-center space-y-3">
-            <span className="section-badge">Ajuda Imediata</span>
-            <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
-              Sua generosidade mantém nossas portas abertas
-            </h2>
-            <p className="text-base text-brand-muted">
-              Doe qualquer valor de forma instantânea pelo PIX oficial da instituição
-              ou conheça outras formas de participar dessa missão.
-            </p>
-          </div>
-
-          <PixDonationBox />
-
-          <div className="grid gap-5 md:grid-cols-3">
-            <div className="rounded-3xl border border-brand-blue/10 bg-white p-6 shadow-warm">
-              <h3 className="font-display text-lg font-extrabold text-brand-blue">
-                Doação de Alimentos e Roupas
-              </h3>
-              <p className="mt-2 text-sm text-brand-muted">
-                Recebemos cestas básicas, itens não perecíveis, roupas, calçados,
-                brinquedos e material escolar diretamente em nossa sede.
-              </p>
-              <Link
-                href="/como-ajudar#itens"
-                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral-dark hover:underline"
-              >
-                Ver lista de necessidades
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="rounded-3xl border border-brand-blue/10 bg-white p-6 shadow-warm">
-              <h3 className="font-display text-lg font-extrabold text-brand-blue">
-                Destine seu Imposto de Renda
-              </h3>
-              <p className="mt-2 text-sm text-brand-muted">
-                Pessoas físicas (até 6%) e empresas no Lucro Real (até 1%) podem
-                direcionar parte do IR sem nenhum custo adicional.
-              </p>
-              <Link
-                href="/como-ajudar#imposto-de-renda"
-                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral-dark hover:underline"
-              >
-                Entender como funciona
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-
-            <div className="rounded-3xl border border-brand-blue/10 bg-white p-6 shadow-warm">
-              <h3 className="font-display text-lg font-extrabold text-brand-blue">
-                Voluntariado e Empresas Parceiras
-              </h3>
-              <p className="mt-2 text-sm text-brand-muted">
-                Doe seu tempo em oficinas, saúde, esportes ou torne sua empresa uma
-                mantenedora das ações em Valparaíso de Goiás.
-              </p>
-              <Link
-                href="/como-ajudar#voluntariado-empresas"
-                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral-dark hover:underline"
-              >
-                Cadastrar interesse
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. LIDERANÇA, PROPÓSITO E TRANSPARÊNCIA */}
-      <section className="below-fold-section bg-brand-cream-dark/60 py-16 sm:py-20">
-        <div className="container-page grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <VideoPlayerCard
-              src="/videos/doacao.mp4"
-              poster="/images/fotos/poster-doacao.jpg"
-              title="Por que sua doação faz diferença no Recanto"
-              caption="Conheça de perto a rotina das nossas crianças e o impacto de cada gesto de amor."
-            />
-          </div>
-
-          <div className="lg:col-span-6 space-y-5">
-            <span className="section-badge">
-              <Users className="h-3.5 w-3.5" aria-hidden="true" />
-              Quem Cuida da Obra
-            </span>
-            <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
-              Amor, dignidade e compromisso conduzidos com seriedade
-            </h2>
-            <p className="text-base leading-relaxed text-brand-muted">
-              À frente do Recanto Cristo Vivo estão o{" "}
-              <strong className="text-brand-blue">{siteConfig.leaders.names}</strong>,
-              dando continuidade a uma obra iniciada em{" "}
-              <strong>{siteConfig.foundedYear}</strong> para acolher famílias em
-              vulnerabilidade com portas abertas e prestação de contas transparente.
-            </p>
-            <figure className="rounded-2xl border-l-4 border-brand-coral-cta bg-white p-5 text-sm italic text-brand-ink shadow-sm">
-              <blockquote>&ldquo;{siteConfig.verses.isaiah.text}&rdquo;</blockquote>
-              <figcaption className="mt-1.5 font-bold not-italic text-brand-blue">
-                — <cite className="not-italic">{siteConfig.verses.isaiah.reference}</cite>
-              </figcaption>
-            </figure>
-
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link href="/sobre" className="btn-secondary">
-                Conhecer nossa história
-              </Link>
-              <Link href="/transparencia" className="btn-outline">
-                Portal da Transparência
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. ÚLTIMAS NOTÍCIAS E EVENTOS */}
+      {/* 5. ÚLTIMAS NOTÍCIAS E EVENTOS */}
       <section className="below-fold-section py-16 sm:py-20">
         <div className="container-page">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -408,7 +282,7 @@ export default function HomePage() {
                 Recanto da Comunidade
               </span>
               <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
-                Ações recentes e campanhas
+                Ações recentes na comunidade
               </h2>
             </div>
             <Link href="/noticias" className="btn-outline self-start sm:self-auto">
@@ -455,6 +329,106 @@ export default function HomePage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. MANTENEDORES E FORMAS DE CAMINHAR CONOSCO */}
+      <section
+        id="amigo-da-crianca"
+        className="below-fold-section border-t border-brand-blue/10 bg-white py-16 sm:py-24"
+      >
+        <div className="container-page space-y-12">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6 space-y-4">
+              <span className="section-badge">
+                <Heart className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                Mantenedores & Parceiros
+              </span>
+              <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
+                Seja um <span className="text-brand-coral">Amigo da Criança</span>
+              </h2>
+              <p className="text-base leading-relaxed text-brand-muted">
+                Como Organização da Sociedade Civil sem fins lucrativos, mantemos nossas
+                atividades diárias graças a pessoas e empresas que escolhem caminhar
+                conosco. Conheça nosso programa de mantenedores mensais ou veja outras
+                formas simples de colaborar.
+              </p>
+              <div className="grid grid-cols-2 gap-3 pt-2 text-sm">
+                <div className="flex items-center gap-2.5 rounded-2xl bg-brand-cream p-3.5 font-semibold text-brand-blue">
+                  <Utensils className="h-5 w-5 shrink-0 text-brand-coral-dark" aria-hidden="true" />
+                  3 refeições diárias
+                </div>
+                <div className="flex items-center gap-2.5 rounded-2xl bg-brand-cream p-3.5 font-semibold text-brand-blue">
+                  <BookOpen className="h-5 w-5 shrink-0 text-brand-coral-dark" aria-hidden="true" />
+                  Reforço e oficinas
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <VideoPlayerCard
+                src="/videos/amigo-da-crianca.mp4"
+                poster="/images/fotos/poster-amigo.jpg"
+                title="Conheça o programa Amigo da Criança"
+                caption="Veja como o apoio recorrente ajuda a manter alimentação, reforço escolar e esportes o ano inteiro."
+              />
+            </div>
+          </div>
+
+          <AmigoDaCriancaPlans />
+
+          <div className="grid gap-5 pt-4 md:grid-cols-3">
+            <div className="rounded-3xl border border-brand-blue/10 bg-brand-cream/40 p-6">
+              <h3 className="font-display text-lg font-extrabold text-brand-blue">
+                Doação Pontual ou Alimentos e Roupas
+              </h3>
+              <p className="mt-2 text-sm text-brand-muted">
+                Prefere fazer uma contribuição avulsa via PIX ou entregar cestas
+                básicas, roupas, calçados e materiais escolares em nossa sede?
+              </p>
+              <Link
+                href="/como-ajudar#pix"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral-dark hover:underline"
+              >
+                Ver PIX e itens necessários
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="rounded-3xl border border-brand-blue/10 bg-brand-cream/40 p-6">
+              <h3 className="font-display text-lg font-extrabold text-brand-blue">
+                Destinação de Imposto de Renda
+              </h3>
+              <p className="mt-2 text-sm text-brand-muted">
+                Pessoas físicas (até 6%) e empresas no Lucro Real (até 1%) podem
+                direcionar parte do IR sem nenhum custo adicional.
+              </p>
+              <Link
+                href="/como-ajudar#imposto-de-renda"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral-dark hover:underline"
+              >
+                Entender como funciona
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="rounded-3xl border border-brand-blue/10 bg-brand-cream/40 p-6">
+              <h3 className="font-display text-lg font-extrabold text-brand-blue">
+                Voluntariado e Empresas Parceiras
+              </h3>
+              <p className="mt-2 text-sm text-brand-muted">
+                Compartilhe seu tempo em oficinas, saúde, esportes ou torne sua empresa
+                uma parceira das ações em Valparaíso de Goiás.
+              </p>
+              <Link
+                href="/como-ajudar#voluntariado-empresas"
+                className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral-dark hover:underline"
+              >
+                Como participar
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
