@@ -14,6 +14,7 @@ import {
 const navItems = [
   { href: "/", label: "Início" },
   { href: "/sobre", label: "Quem Somos" },
+  { href: "/equipe", label: "Equipe" },
   { href: "/projetos", label: "Projetos" },
   { href: "/como-ajudar", label: "Como Ajudar" },
   { href: "/noticias", label: "Notícias" },

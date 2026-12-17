@@ -28,7 +28,7 @@ export const newsArticles: NewsArticle[] = [
     coverHeight: 1350,
     coverAlt:
       "Cartaz do evento Recanto da Comunidade com palestra sobre tecnologia e mídias sociais",
-    location: "Rua Amazonas, Qd. 02, Lt. 03 — Chácara Anhanguera C, Valparaíso de Goiás",
+    location: "Rua Amazonas, Qd. 02, Lt. 03 — Chácaras Anhanguera C, Valparaíso de Goiás",
     highlights: [
       "Palestra aberta sobre uso consciente da tecnologia e segurança digital",
       "Café da manhã e almoço gratuitos para todas as famílias presentes",

@@ -10,7 +10,7 @@ export const metadata: Metadata = createPageMetadata({
   title: "Contato e Visitas",
   path: "/contato",
   description:
-    "Entre em contato ou agende uma visita ao Recanto Cristo Vivo na Rua Amazonas, Qd. 02, Lt. 03, Chácara Anhanguera C, Valparaíso de Goiás - GO.",
+    "Entre em contato ou agende uma visita ao Recanto Cristo Vivo na Rua Amazonas, Qd. 02, Lt. 03, Chácaras Anhanguera C, Valparaíso de Goiás - GO.",
   keywords: [
     "contato Recanto Cristo Vivo",
     "endereço Valparaíso de Goiás",
@@ -21,7 +21,7 @@ export const metadata: Metadata = createPageMetadata({
     url: "/images/fotos/espaco-patio.jpg",
     width: 1600,
     height: 1200,
-    alt: "Sede do Recanto Cristo Vivo na Chácara Anhanguera C em Valparaíso de Goiás",
+    alt: "Sede do Recanto Cristo Vivo nas Chácaras Anhanguera C em Valparaíso de Goiás",
   },
 });
 

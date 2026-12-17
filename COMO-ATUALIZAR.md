@@ -49,6 +49,8 @@ Abra `src/data/siteConfig.ts`:
 
 - **Notícias e Eventos:** Adicione novos itens no topo do array `newsArticles` em `src/data/news.ts` e salve a imagem de capa em `public/images/eventos/`.
 - **PDFs de Transparência:** Coloque os arquivos `.pdf` dentro de `public/docs/` e atualize o campo `fileUrl` em `src/data/transparency.ts` (ex: `fileUrl: "/docs/balanco-2025.pdf"`).
+- **Equipe e Membros (`/equipe`):** Edite os nomes, cargos e descrições em `src/data/team.ts` (e, se quiser mostrar fotos dos membros, salve em `public/images/equipe/` e preencha `photoUrl`).
+- **Financiadores, Parceiros e Apoiadores:** Edite os itens em `src/data/partners.ts` (campo opcional `logoUrl` para logotipos salvos em `public/images/parceiros/`).
 
 ---
 

@@ -38,6 +38,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: toCanonicalUrl("/equipe"),
+      lastModified: buildDate,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
       url: toCanonicalUrl("/transparencia"),
       lastModified: buildDate,
       changeFrequency: "monthly",

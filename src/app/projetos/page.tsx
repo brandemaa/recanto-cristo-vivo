@@ -125,7 +125,7 @@ export default function ProjetosPage() {
 
                     <div className="pt-3">
                       <Link
-                        href="/como-ajudar#voluntariado-empresas"
+                        href="/como-ajudar#voluntariado"
                         className="btn-outline py-2.5 px-5 text-xs"
                       >
                         Quero ser voluntário aqui
@@ -146,7 +146,7 @@ export default function ProjetosPage() {
                 Quer conhecer nossos projetos de perto?
               </h2>
               <p className="text-sm leading-relaxed text-brand-muted">
-                Recebemos visitas agendadas em nossa sede na Chácara Anhanguera C e também
+                Recebemos visitas agendadas em nossa sede no bairro Chácaras Anhanguera C e também
                 contamos com uma página dedicada a quem deseja colaborar ou ser voluntário.
               </p>
             </div>

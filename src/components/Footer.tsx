@@ -51,6 +51,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/equipe" className="hover:text-brand-coral-light transition-colors">
+                  Nossa Equipe
+                </Link>
+              </li>
+              <li>
                 <Link href="/projetos" className="hover:text-brand-coral-light transition-colors">
                   Projetos e Oficinas
                 </Link>
@@ -115,10 +120,18 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/como-ajudar#voluntariado-empresas"
+                  href="/como-ajudar#empresas"
                   className="hover:text-brand-coral-light transition-colors"
                 >
-                  Voluntariado e Empresas
+                  Empresas & Incentivo Fiscal
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/como-ajudar#voluntariado"
+                  className="hover:text-brand-coral-light transition-colors"
+                >
+                  Seja Voluntário(a)
                 </Link>
               </li>
             </ul>

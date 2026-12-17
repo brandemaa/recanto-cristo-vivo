@@ -114,21 +114,21 @@ export const projects: ProjectItem[] = [
   {
     id: "valores",
     slug: "valores-e-cidadania",
-    title: "Valores Cristãos & Cidadania",
-    subtitle: "Formação integral com fé, amor e respeito",
-    category: "Acolhimento e Fé",
+    title: "Convivência, Vínculos e Cidadania (SCFV)",
+    subtitle: "Serviço de Convivência e Fortalecimento de Vínculos com valores cristãos",
+    category: "Acolhimento e SUAS",
     schedule: "Encontros diários de acolhimento",
     ageRange: "Todas as idades",
     summary:
-      "Formamos cidadãos conscientes, fortalecidos pelo amor cristão, pela dignidade humana e pelo cuidado com o próximo.",
+      "Como parte da rede SUAS em articulação com CRAS e CREAS, desenvolvemos convivência protetiva, fortalecimento de vínculos familiares, valores cristãos e cidadania.",
     description: [
-      "Desde 1985, o Recanto Cristo Vivo acredita que transformar uma realidade exige cuidar do corpo, da mente e do coração. Compartilhamos princípios cristãos de amor, perdão, honestidade e serviço.",
-      "Em parceria com as famílias, construímos vínculos de confiança para que cada criança se reconheça como sujeito de valor, capaz de sonhar e conquistar um futuro digno.",
+      "Desde 1985, o Recanto Cristo Vivo acredita que transformar uma realidade exige cuidar do corpo, da mente e do coração. Executamos o Serviço de Convivência e Fortalecimento de Vínculos (SCFV) integrado à rede do SUAS, compartilhando princípios cristãos de amor, respeito e solidariedade.",
+      "Em articulação com o CRAS, o CREAS e as famílias, construímos vínculos de confiança para que cada criança e adolescente se reconheça como sujeito de direitos e dignidade.",
     ],
     highlights: [
-      "Rodas de conversa sobre respeito, empatia e cidadania",
-      "Ensino cristão acolhedor e transformador",
-      "Acompanhamento próximo da realidade de cada família",
+      "Serviço de Convivência e Fortalecimento de Vínculos (SCFV)",
+      "Articulação contínua com a rede SUAS (CRAS e CREAS)",
+      "Ensino cristão acolhedor e formação cidadã",
       "Mais de 40 anos de história na comunidade",
     ],
     image: "/images/fotos/convivencia-sorrisos.jpg",
@@ -146,7 +146,7 @@ export const projects: ProjectItem[] = [
     summary:
       "Mutirões mensais com café da manhã, almoço comunitário, palestras de prevenção e distribuição de cestas básicas, roupas e calçados.",
     description: [
-      "O cuidado do Recanto ultrapassa os muros da instituição. Periodicamente realizamos o projeto Recanto da Comunidade, abrindo nossas portas para centenas de famílias da Chácara Anhanguera C e bairros vizinhos.",
+      "O cuidado do Recanto ultrapassa os muros da instituição. Periodicamente realizamos o projeto Recanto da Comunidade, abrindo nossas portas para centenas de famílias do bairro Chácaras Anhanguera C e regiões vizinhas como Morada Nobre, Jardim Oriente e Chácaras Anhanguera A e B.",
       "Em cada edição reunimos voluntários e especialistas para oferecer palestras de saúde, assistência social e proteção infantil, além de servir refeições e doar itens essenciais.",
     ],
     highlights: [

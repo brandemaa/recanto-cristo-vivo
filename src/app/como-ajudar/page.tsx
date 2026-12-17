@@ -4,10 +4,12 @@ import {
   Building2,
   Calculator,
   CheckCircle2,
+  FileCheck2,
   Heart,
   MapPin,
   Package,
   QrCode,
+  ShieldCheck,
   Users,
 } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
@@ -44,8 +46,9 @@ const quickNav = [
   { href: "#amigo-da-crianca", label: "Amigo da Criança", icon: Heart },
   { href: "#pix", label: "PIX & Transferência", icon: QrCode },
   { href: "#itens", label: "Doações Físicas", icon: Package },
-  { href: "#imposto-de-renda", label: "Imposto de Renda", icon: Calculator },
-  { href: "#voluntariado-empresas", label: "Voluntariado & Empresas", icon: Users },
+  { href: "#empresas", label: "Empresas & Incentivo Fiscal", icon: Building2 },
+  { href: "#imposto-de-renda", label: "IR Pessoa Física", icon: Calculator },
+  { href: "#voluntariado", label: "Voluntariado", icon: Users },
 ];
 
 export default function ComoAjudarPage() {
@@ -222,41 +225,115 @@ export default function ComoAjudarPage() {
         </div>
       </section>
 
-      {/* 4. IMPOSTO DE RENDA */}
+      {/* 4. EMPRESAS PARCEIRAS & FINANCIAMENTO COM INCENTIVO FISCAL */}
       <section
-        id="imposto-de-renda"
+        id="empresas"
         className="below-fold-section scroll-mt-24 border-y border-brand-blue/10 bg-brand-cream-dark/50 py-16 sm:py-20"
       >
+        <div className="container-page grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5 space-y-5">
+            <span className="section-badge">
+              <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Empresas Financiadoras • Incentivo Fiscal
+            </span>
+            <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
+              Financie projetos sociais com desconto no imposto (IRPJ)
+            </h2>
+            <p className="text-base leading-relaxed text-brand-muted">
+              Empresas tributadas pelo <strong>Lucro Real</strong> podem destinar até{" "}
+              <strong>1% do Imposto de Renda Pessoa Jurídica (IRPJ)</strong> devido
+              para financiar projetos do Recanto Cristo Vivo via{" "}
+              <strong>Fundo dos Direitos da Criança e do Adolescente (FIA / CMDCA)</strong>,
+              abatendo o valor diretamente do imposto sem custo extra.
+            </p>
+
+            <div className="space-y-3 rounded-3xl border border-brand-blue/15 bg-white p-6 shadow-warm text-sm">
+              <p className="flex items-center gap-2 font-display font-extrabold text-brand-blue">
+                <ShieldCheck className="h-4 w-4 text-brand-green-dark" aria-hidden="true" />
+                Segurança Jurídica e Contábil para sua Empresa
+              </p>
+              <ul className="space-y-2 text-brand-muted">
+                <li className="flex items-start gap-2">
+                  <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-coral-dark" aria-hidden="true" />
+                  <span>
+                    Registro ativo no <strong>CMDCA</strong>, <strong>CMAS</strong> e
+                    rede <strong>SUAS (SCFV)</strong>.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-coral-dark" aria-hidden="true" />
+                  <span>
+                    Reconhecimento pelo Ministério com <strong>CEBAS</strong>,{" "}
+                    <strong>CNEAS</strong> e <strong>Utilidade Pública</strong>{" "}
+                    (Municipal, Estadual e Federal).
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <FileCheck2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-coral-dark" aria-hidden="true" />
+                  <span>
+                    Emissão de certidões, recibos e relatórios de impacto para metas
+                    ESG e auditoria contábil.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-2 rounded-3xl border border-brand-blue/10 bg-white/80 p-5 text-sm">
+              <p className="font-display font-extrabold text-brand-blue">
+                Outras modalidades corporativas:
+              </p>
+              <ul className="space-y-1.5 text-xs text-brand-muted">
+                <li>• Patrocínio direto de oficinas esportivas, pedagógicas ou refeições</li>
+                <li>• Adoção mensal de cotas do programa Amigo da Criança</li>
+                <li>• Doação recorrente de alimentos, uniformes ou cestas básicas</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <ContactAndVolunteerForm
+              defaultMode="empresa"
+              allowModeSwitch={false}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 5. IMPOSTO DE RENDA PESSOA FÍSICA */}
+      <section id="imposto-de-renda" className="below-fold-section scroll-mt-24 py-16 sm:py-20">
         <div className="container-page">
           <IncomeTaxSection />
         </div>
       </section>
 
-      {/* 5. VOLUNTARIADO E EMPRESAS */}
-      <section id="voluntariado-empresas" className="below-fold-section scroll-mt-24 py-16 sm:py-20">
+      {/* 6. VOLUNTARIADO (PESSOAS FÍSICAS) */}
+      <section
+        id="voluntariado"
+        className="below-fold-section scroll-mt-24 border-t border-brand-blue/10 bg-brand-cream-dark/50 py-16 sm:py-20"
+      >
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-5">
             <span className="section-badge">
-              <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-              Mãos que Constroem Juntas
+              <Users className="h-3.5 w-3.5" aria-hidden="true" />
+              Programa de Voluntariado
             </span>
             <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
-              Seja voluntário(a) ou torne sua empresa uma parceira
+              Doe seu tempo, profissão e cuidado às crianças
             </h2>
             <p className="text-base leading-relaxed text-brand-muted">
-              Professores, profissionais de saúde, atletas, músicos, cozinheiros,
-              igrejas e empresas da região formam a rede que sustenta o Recanto Cristo
-              Vivo há quatro décadas.
+              Professores, profissionais de saúde, atletas, músicos, cozinheiros e
+              moradores da região somam esforços com nossa equipe técnica no cuidado
+              diário das crianças e das famílias.
             </p>
             <div className="space-y-3 rounded-3xl border border-brand-blue/10 bg-white p-6 shadow-warm text-sm">
               <p className="font-display font-extrabold text-brand-blue">
-                Como empresas podem apoiar:
+                Frentes abertas para voluntários:
               </p>
               <ul className="space-y-2 text-brand-muted">
-                <li>• Adoção mensal de cotas do programa Amigo da Criança</li>
-                <li>• Doação recorrente de alimentos, uniformes ou cestas básicas</li>
-                <li>• Patrocínio de eventos do Recanto da Comunidade</li>
-                <li>• Destinação de até 1% do IRPJ (Lucro Real)</li>
+                <li>• Reforço escolar, leitura e oficinas educativas no contraturno</li>
+                <li>• Esportes (Futebol, Karatê, Jiu-Jitsu e Capoeira)</li>
+                <li>• Saúde, odontologia, psicologia e orientação social</li>
+                <li>• Apoio na cozinha, organização e ações do Recanto da Comunidade</li>
               </ul>
             </div>
           </div>
@@ -264,7 +341,7 @@ export default function ComoAjudarPage() {
           <div className="lg:col-span-7">
             <ContactAndVolunteerForm
               defaultMode="voluntariado"
-              allowModeSwitch={true}
+              allowModeSwitch={false}
             />
           </div>
         </div>

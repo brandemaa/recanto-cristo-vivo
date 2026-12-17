@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, Clock, Heart, ShieldCheck, Sun, Users } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
+import { PartnersSection } from "@/components/PartnersSection";
 import { siteConfig } from "@/data/siteConfig";
 import { createPageMetadata } from "@/lib/seo";
 import { buildBreadcrumbJsonLd } from "@/lib/structuredData";
@@ -11,19 +12,21 @@ export const metadata: Metadata = createPageMetadata({
   title: "Quem Somos",
   path: "/sobre",
   description:
-    "Conheça a história do Recanto Cristo Vivo, atuando desde 1985 em Valparaíso de Goiás com missão, valores cristãos e cuidado diário de mais de 140 crianças.",
+    "Conheça a história do Recanto Cristo Vivo desde 1985 em Valparaíso de Goiás (Chácaras Anhanguera C): fundação por Dona Marlene e Delvan, atuação na rede SUAS (CRAS/CREAS), SCFV, CMDCA, CMAS, CEBAS e Utilidade Pública.",
   keywords: [
     "Quem somos Recanto Cristo Vivo",
     "história Recanto Cristo Vivo",
     "OSC desde 1985",
     "Valparaíso de Goiás",
-    "Chácara Anhanguera C",
+    "Chácaras Anhanguera C",
+    "Rede SUAS SCFV",
+    "CMDCA CMAS CEBAS",
   ],
   image: {
-    url: "/images/fotos/convivencia-sorrisos.jpg",
+    url: "/images/fotos/espaco-patio.jpg",
     width: 1600,
     height: 1200,
-    alt: "Crianças sorrindo no Recanto Cristo Vivo",
+    alt: "Pátio amplo de convivência do Recanto Cristo Vivo em Valparaíso de Goiás",
   },
 });
 
@@ -78,17 +81,19 @@ export default function SobrePage() {
             </h1>
             <p className="text-base leading-relaxed text-brand-muted sm:text-lg">
               O <strong className="text-brand-blue">Recanto Cristo Vivo</strong> é uma
-              Organização da Sociedade Civil (OSC) sem fins lucrativos sediada na
-              Chácara Anhanguera C, em Valparaíso de Goiás. Desde{" "}
-              <strong>1985</strong>, servimos a comunidade oferecendo um espaço seguro
-              no contraturno escolar para crianças e adolescentes em situação de
-              vulnerabilidade social.
+              Organização da Sociedade Civil (OSC) sem fins lucrativos sediada em
+              Valparaíso de Goiás, no bairro{" "}
+              <strong>{siteConfig.address.neighborhood}</strong>, próximo aos bairros{" "}
+              <strong>{siteConfig.address.nearbyNeighborhoods}</strong>.
             </p>
             <p className="text-base leading-relaxed text-brand-muted">
-              Todos os dias, mais de <strong>140 crianças</strong> recebem café da
-              manhã, almoço, lanche, orientação pedagógica, prática esportiva e ensino
-              baseado em valores cristãos, enquanto mais de <strong>300 famílias</strong>{" "}
-              recebem suporte contínuo.
+              Desde <strong>1985</strong>, atuamos como parte da rede de apoio do{" "}
+              <strong>SUAS (Sistema Único de Assistência Social)</strong> em
+              articulação contínua com o <strong>CRAS</strong> e o{" "}
+              <strong>CREAS</strong>, prestando um trabalho de{" "}
+              <strong>Convivência e Fortalecimento de Vínculos (SCFV)</strong> no
+              contraturno escolar para mais de <strong>140 crianças</strong> por dia e
+              mais de <strong>300 famílias</strong> acompanhadas.
             </p>
           </div>
 
@@ -96,8 +101,8 @@ export default function SobrePage() {
             <div className="relative overflow-hidden rounded-[2rem] border-4 border-brand-cream bg-brand-cream-dark shadow-warm-lg">
               <div className="relative aspect-[4/3]">
                 <Image
-                  src="/images/fotos/convivencia-sorrisos.jpg"
-                  alt="Crianças sorrindo no Recanto Cristo Vivo"
+                  src="/images/fotos/espaco-patio.jpg"
+                  alt="Pátio amplo de convivência e atividades do Recanto Cristo Vivo"
                   fill
                   priority
                   fetchPriority="high"
@@ -105,22 +110,135 @@ export default function SobrePage() {
                   className="object-cover"
                 />
               </div>
-              <div className="flex items-center gap-4 bg-white p-5">
-                <Image
-                  src="/brand/logo-vertical.png"
-                  alt="Selo Recanto Cristo Vivo"
-                  width={56}
-                  height={76}
-                  className="h-16 w-auto shrink-0 object-contain"
-                />
-                <div>
-                  <p className="font-display text-base font-extrabold text-brand-blue">
-                    {siteConfig.leaders.names}
-                  </p>
-                  <p className="text-xs text-brand-muted">{siteConfig.leaders.role}</p>
+              <div className="flex items-center justify-between gap-4 bg-white p-5">
+                <div className="flex items-center gap-4">
+                  <Image
+                    src="/brand/logo-vertical.png"
+                    alt="Selo Recanto Cristo Vivo"
+                    width={56}
+                    height={76}
+                    className="h-16 w-auto shrink-0 object-contain"
+                  />
+                  <div>
+                    <p className="font-display text-base font-extrabold text-brand-blue">
+                      {siteConfig.leaders.names}
+                    </p>
+                    <p className="text-xs text-brand-muted">{siteConfig.leaders.role}</p>
+                  </div>
                 </div>
+                <Link
+                  href="/equipe"
+                  className="shrink-0 text-xs font-bold text-brand-coral-dark hover:underline"
+                >
+                  Ver equipe →
+                </Link>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HISTÓRICO DA FUNDAÇÃO (1985 -> ATUAL) */}
+      <section className="py-16 sm:py-20">
+        <div className="container-page space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <span className="section-badge">Nossa Trajetória</span>
+            <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
+              De Dona Marlene e Delvan à rede socioassistencial de hoje
+            </h2>
+            <p className="text-base leading-relaxed text-brand-muted">
+              A história do Recanto Cristo Vivo nasceu da compaixão prática e evoluiu
+              ao longo das décadas em sintonia com as políticas de proteção à infância
+              e fortalecimento familiar.
+            </p>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            <article className="rounded-3xl border border-brand-blue/10 bg-white p-7 shadow-warm">
+              <span className="inline-block rounded-full bg-brand-coral-soft px-3.5 py-1 text-xs font-extrabold text-brand-coral-dark">
+                1985 • Fundação
+              </span>
+              <h3 className="mt-4 font-display text-xl font-extrabold text-brand-blue">
+                O olhar de Dona Marlene e Delvan
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+                Em 1985, <strong>Dona Marlene</strong> e seu filho{" "}
+                <strong>Delvan</strong>, profundamente angustiados com o cenário de
+                abandono de crianças no país, decidiram agir e criar um espaço de
+                acolhimento e proteção na região de Valparaíso de Goiás.
+              </p>
+            </article>
+
+            <article className="rounded-3xl border border-brand-blue/10 bg-white p-7 shadow-warm">
+              <span className="inline-block rounded-full bg-brand-blue-soft px-3.5 py-1 text-xs font-extrabold text-brand-blue">
+                Primeiros Anos • Orfanato
+              </span>
+              <h3 className="mt-4 font-display text-xl font-extrabold text-brand-blue">
+                Acolhimento em formato de orfanato
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+                Em sua origem, a instituição foi idealizada e funcionou como{" "}
+                <strong>orfanato</strong>, oferecendo moradia, alimentação e proteção
+                integral a crianças que não tinham onde ficar ou que haviam perdido o
+                vínculo familiar.
+              </p>
+            </article>
+
+            <article className="rounded-3xl border border-brand-blue/10 bg-white p-7 shadow-warm">
+              <span className="inline-block rounded-full bg-brand-green-soft px-3.5 py-1 text-xs font-extrabold text-brand-green-dark">
+                Modelo Atual • Rede SUAS
+              </span>
+              <h3 className="mt-4 font-display text-xl font-extrabold text-brand-blue">
+                Contraturno escolar e fortalecimento de vínculos
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+                Com as mudanças nas diretrizes legais de proteção à infância, que
+                passaram a priorizar a convivência familiar e comunitária, o{" "}
+                <strong>orfanato foi desativado</strong>. Hoje o Recanto integra a{" "}
+                <strong>rede socioassistencial do município</strong>, oferecendo
+                atividades no contraturno escolar pelo{" "}
+                <strong>Serviço de Convivência e Fortalecimento de Vínculos</strong>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* CERTIFICAÇÕES, CONSELHOS E REDE SUAS */}
+      <section className="border-y border-brand-blue/10 bg-white py-16 sm:py-20">
+        <div className="container-page space-y-10">
+          <div className="max-w-3xl space-y-3">
+            <span className="section-badge">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              Reconhecimento Institucional
+            </span>
+            <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
+              Registros no SUAS, Conselhos e Certificações Oficiais
+            </h2>
+            <p className="text-base leading-relaxed text-brand-muted">
+              Atuamos com respaldo legal e técnico diante dos órgãos públicos de
+              assistência social e defesa de direitos nas esferas municipal, estadual e
+              federal.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {siteConfig.credentials.map((cred) => (
+              <div
+                key={cred.id}
+                className="rounded-3xl border border-brand-blue/10 bg-brand-cream/45 p-6 shadow-sm"
+              >
+                <span className="inline-block rounded-full bg-brand-blue px-3.5 py-1 text-xs font-extrabold text-white">
+                  {cred.badge}
+                </span>
+                <h3 className="mt-3 font-display text-xl font-extrabold text-brand-blue">
+                  {cred.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+                  {cred.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -235,6 +353,8 @@ export default function SobrePage() {
         </div>
       </section>
 
+      <PartnersSection />
+
       {/* GALERIA */}
       <section className="below-fold-section py-16 sm:py-20">
         <div className="container-page">
@@ -291,6 +411,9 @@ export default function SobrePage() {
               </div>
             </div>
             <div className="flex flex-wrap gap-3">
+              <Link href="/equipe" className="btn-outline">
+                Nossa Equipe
+              </Link>
               <Link href="/transparencia" className="btn-outline">
                 Transparência
               </Link>

@@ -13,10 +13,10 @@ export const DEFAULT_SOCIAL_TITLE =
   "Recanto Cristo Vivo | Dignidade e Amor em Valparaíso de Goiás";
 
 export const DEFAULT_OG_IMAGE: SeoImage = {
-  url: "/images/fotos/hero-criancas.jpg",
+  url: "/images/fotos/espaco-patio.jpg",
   width: 1600,
   height: 1200,
-  alt: "Crianças uniformizadas sorrindo no pátio do Recanto Cristo Vivo",
+  alt: "Pátio amplo de convivência e atividades do Recanto Cristo Vivo em Valparaíso de Goiás",
 };
 
 export const DEFAULT_ROBOTS: Metadata["robots"] = IS_TEST_DEPLOYMENT

@@ -16,6 +16,7 @@ import { siteConfig } from "@/data/siteConfig";
 import { projects } from "@/data/projects";
 import { newsArticles } from "@/data/news";
 import { AmigoDaCriancaPlans } from "@/components/AmigoDaCriancaPlans";
+import { PartnersSection } from "@/components/PartnersSection";
 import { VideoPlayerCard } from "@/components/VideoPlayerCard";
 import { createPageMetadata, DEFAULT_SOCIAL_TITLE } from "@/lib/seo";
 
@@ -24,14 +25,14 @@ export const metadata: Metadata = createPageMetadata({
   socialTitle: DEFAULT_SOCIAL_TITLE,
   path: "/",
   description:
-    "Desde 1985 em Valparaíso de Goiás, o Recanto Cristo Vivo acolhe diariamente mais de 140 crianças e adolescentes no contraturno escolar com alimentação completa, reforço pedagógico, esportes e valores cristãos.",
+    "Desde 1985 em Valparaíso de Goiás (Chácaras Anhanguera C), o Recanto Cristo Vivo integra a rede SUAS com Serviço de Convivência e Fortalecimento de Vínculos no contraturno escolar para mais de 140 crianças por dia.",
   keywords: [
     "Recanto Cristo Vivo",
     "ONG Valparaíso de Goiás",
-    "Amigo da Criança",
-    "doação via PIX",
+    "Rede SUAS SCFV",
+    "CMDCA CMAS CEBAS",
     "projeto social crianças",
-    "Chácara Anhanguera C",
+    "Chácaras Anhanguera C",
   ],
 });
 
@@ -66,9 +67,10 @@ export default function HomePage() {
 
             <p className="max-w-xl text-base leading-relaxed text-brand-muted sm:text-lg">
               O <strong className="text-brand-blue">Recanto Cristo Vivo</strong>{" "}
-              acolhe diariamente mais de <strong>140 crianças e adolescentes</strong>{" "}
-              no contraturno escolar com alimentação completa, reforço pedagógico,
-              esportes e formação com valores cristãos.
+              atua desde 1985 na rede socioassistencial do <strong>SUAS</strong>{" "}
+              (em articulação com CRAS e CREAS), acolhendo diariamente mais de{" "}
+              <strong>140 crianças e adolescentes</strong> no contraturno escolar com
+              convivência, fortalecimento de vínculos, alimentação, reforço e esportes.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -84,11 +86,11 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-semibold text-brand-muted">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-brand-coral-dark" aria-hidden="true" />
-                Chácara Anhanguera C — Valparaíso de Goiás
+                Chácaras Anhanguera C — Valparaíso de Goiás
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-brand-green-dark" aria-hidden="true" />
-                OSC sem fins lucrativos • CNPJ {siteConfig.cnpj}
+                Rede SUAS • CMDCA / CMAS • CEBAS / CNEAS
               </span>
             </div>
           </div>
@@ -97,8 +99,8 @@ export default function HomePage() {
             <div className="relative mx-auto max-w-xl">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border-4 border-white bg-brand-cream-dark shadow-warm-lg">
                 <Image
-                  src="/images/fotos/hero-criancas.jpg"
-                  alt="Crianças uniformizadas sorrindo no pátio do Recanto Cristo Vivo"
+                  src="/images/fotos/esporte-futebol.jpg"
+                  alt="Campo gramado amplo do Recanto Cristo Vivo com crianças em atividade esportiva no contraturno"
                   fill
                   priority
                   fetchPriority="high"
@@ -111,8 +113,8 @@ export default function HomePage() {
                 <div className="sm:absolute sm:-bottom-8 sm:-left-6 sm:w-48 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-warm-lg">
                   <div className="relative aspect-[4/3]">
                     <Image
-                      src="/images/fotos/menina-correndo.jpg"
-                      alt="Aluna do Recanto Cristo Vivo correndo feliz no pátio"
+                      src="/images/fotos/alimentacao-refeitorio.jpg"
+                      alt="Refeitório do Recanto Cristo Vivo durante alimentação diária no contraturno escolar"
                       fill
                       sizes="200px"
                       className="object-cover"
@@ -123,8 +125,8 @@ export default function HomePage() {
                 <div className="overflow-hidden rounded-2xl border-4 border-white bg-white shadow-warm-lg sm:absolute sm:-bottom-6 sm:right-4 sm:w-52">
                   <div className="relative aspect-[4/3]">
                     <Image
-                      src="/images/fotos/convivencia-sorrisos.jpg"
-                      alt="Crianças sorrindo em momento de convivência no Recanto Cristo Vivo"
+                      src="/images/fotos/espaco-patio.jpg"
+                      alt="Pátio arborizado de convivência do Recanto Cristo Vivo em Valparaíso de Goiás"
                       fill
                       sizes="(max-width: 640px) 50vw, 220px"
                       className="object-cover"
@@ -182,11 +184,16 @@ export default function HomePage() {
               Amor, dignidade e compromisso conduzidos com seriedade
             </h2>
             <p className="text-base leading-relaxed text-brand-muted">
-              À frente do Recanto Cristo Vivo estão o{" "}
+              À frente do Recanto Cristo Vivo estão{" "}
               <strong className="text-brand-blue">{siteConfig.leaders.names}</strong>,
               dando continuidade a uma obra iniciada em{" "}
-              <strong>{siteConfig.foundedYear}</strong> para acolher famílias em
-              vulnerabilidade com portas abertas e prestação de contas transparente.
+              <strong>{siteConfig.foundedYear}</strong> por Dona Marlene e Delvan.
+              Hoje atuamos no{" "}
+              <strong>Serviço de Convivência e Fortalecimento de Vínculos (SCFV)</strong>{" "}
+              da rede <strong>SUAS</strong> (CRAS e CREAS), com registro no{" "}
+              <strong>CMDCA e CMAS</strong>, títulos de{" "}
+              <strong>Utilidade Pública</strong> (Municipal, Estadual e Federal) e
+              certificações <strong>CEBAS e CNEAS</strong>.
             </p>
             <figure className="rounded-2xl border-l-4 border-brand-coral-cta bg-white p-5 text-sm italic text-brand-ink shadow-sm">
               <blockquote>&ldquo;{siteConfig.verses.isaiah.text}&rdquo;</blockquote>
@@ -198,6 +205,9 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link href="/sobre" className="btn-secondary">
                 Conhecer nossa história
+              </Link>
+              <Link href="/equipe" className="btn-outline">
+                Conheça nossa equipe
               </Link>
               <Link href="/transparencia" className="btn-outline">
                 Portal da Transparência
@@ -333,7 +343,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. MANTENEDORES E FORMAS DE CAMINHAR CONOSCO */}
+      {/* 6. REDE DE APOIO, CONSELHOS E PARCEIROS */}
+      <PartnersSection compact />
+
+      {/* 7. MANTENEDORES E FORMAS DE CAMINHAR CONOSCO */}
       <section
         id="amigo-da-crianca"
         className="below-fold-section border-t border-brand-blue/10 bg-white py-16 sm:py-24"
@@ -398,34 +411,35 @@ export default function HomePage() {
 
             <div className="rounded-3xl border border-brand-blue/10 bg-brand-cream/40 p-6">
               <h3 className="font-display text-lg font-extrabold text-brand-blue">
-                Destinação de Imposto de Renda
+                Empresas & Incentivo Fiscal (IRPJ)
               </h3>
               <p className="mt-2 text-sm text-brand-muted">
-                Pessoas físicas (até 6%) e empresas no Lucro Real (até 1%) podem
-                direcionar parte do IR sem nenhum custo adicional.
+                Empresas no Lucro Real podem financiar projetos deduzindo até 1% do
+                IRPJ (via FIA/CMDCA) ou firmar parcerias ESG, e pessoas físicas podem
+                destinar parte do IR.
               </p>
               <Link
-                href="/como-ajudar#imposto-de-renda"
+                href="/como-ajudar#empresas"
                 className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral-dark hover:underline"
               >
-                Entender como funciona
+                Ver como empresas financiam
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
             <div className="rounded-3xl border border-brand-blue/10 bg-brand-cream/40 p-6">
               <h3 className="font-display text-lg font-extrabold text-brand-blue">
-                Voluntariado e Empresas Parceiras
+                Voluntariado (Doe seu Tempo)
               </h3>
               <p className="mt-2 text-sm text-brand-muted">
-                Compartilhe seu tempo em oficinas, saúde, esportes ou torne sua empresa
-                uma parceira das ações em Valparaíso de Goiás.
+                Compartilhe sua profissão ou talento em oficinas, saúde, reforço
+                escolar, esportes ou ações comunitárias na sede.
               </p>
               <Link
-                href="/como-ajudar#voluntariado-empresas"
+                href="/como-ajudar#voluntariado"
                 className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-brand-coral-dark hover:underline"
               >
-                Como participar
+                Quero ser voluntário(a)
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

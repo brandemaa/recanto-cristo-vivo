@@ -12,29 +12,67 @@ export interface SponsorshipPlan {
   gatewayUrl: string;
 }
 
+export interface InstitutionalCredential {
+  id: string;
+  badge: string;
+  title: string;
+  description: string;
+}
+
 export const siteConfig = {
   name: "Recanto Cristo Vivo",
   shortName: "Recanto Cristo Vivo",
   legalName: "Recanto Cristo Vivo",
-  classification: "Organização da Sociedade Civil (OSC) • Espaço Socioassistencial",
+  classification: "Organização da Sociedade Civil (OSC) • Rede Socioassistencial SUAS",
   tagline: "Dignidade e Amor",
   foundedYear: 1985,
   cnpj: "03.603.701/0001-03",
   leaders: {
-    names: "Pr. Alenio Cunha e Pra. Fernanda Cunha",
+    names: "Pr. Alenio e Pra. Fernanda",
     role: "Responsáveis pelo Recanto Cristo Vivo",
   },
   address: {
     street: "Rua Amazonas, Qd. 02, Lt. 03",
-    neighborhood: "Chácara Anhanguera C",
+    neighborhood: "Chácaras Anhanguera C",
+    nearbyNeighborhoods: "Morada Nobre, Jardim Oriente e Chácaras Anhanguera A e B",
     city: "Valparaíso de Goiás",
     state: "GO",
-    full: "Rua Amazonas, Qd. 02, Lt. 03, Chácara Anhanguera C — Valparaíso de Goiás - GO",
+    full: "Rua Amazonas, Qd. 02, Lt. 03, Chácaras Anhanguera C — Valparaíso de Goiás - GO",
     mapsQueryUrl:
       "https://www.google.com/maps/search/?api=1&query=Rua+Amazonas+Qd+02+Lt+03+Chacara+Anhanguera+C+Valparaiso+de+Goias+GO",
     mapsEmbedUrl:
       "https://www.google.com/maps?q=Rua+Amazonas+Chacara+Anhanguera+C+Valparaiso+de+Goias+GO&output=embed",
   },
+  credentials: [
+    {
+      id: "suas-scfv",
+      badge: "SUAS • CRAS & CREAS",
+      title: "Serviço de Convivência e Fortalecimento de Vínculos (SCFV)",
+      description:
+        "Desde 1985, o Recanto Cristo Vivo integra a rede de apoio do Sistema Único de Assistência Social (SUAS), atuando de forma articulada com o CRAS e o CREAS no atendimento socioassistencial no contraturno escolar.",
+    },
+    {
+      id: "conselhos",
+      badge: "CMDCA & CMAS",
+      title: "Cadastro nos Conselhos de Direitos e Assistência",
+      description:
+        "Entidade regularmente inscrita nos órgãos competentes de defesa da infância e adolescência e da assistência social: CMDCA (Conselho Municipal dos Direitos da Criança e do Adolescente) e CMAS (Conselho Municipal de Assistência Social).",
+    },
+    {
+      id: "utilidade-publica",
+      badge: "Municipal • Estadual • Federal",
+      title: "Títulos de Utilidade Pública nas 3 Esferas",
+      description:
+        "Possui reconhecimento oficial de Utilidade Pública Municipal, Estadual e Federal, atestando a relevância pública e a seriedade do serviço prestado à comunidade.",
+    },
+    {
+      id: "cebas-cneas",
+      badge: "Ministério • CEBAS & CNEAS",
+      title: "Certificação Beneficente e Reconhecimento Nacional",
+      description:
+        "Reconhecida junto ao Ministério do Desenvolvimento e Assistência Social, contando com o CEBAS (Certificado de Entidade Beneficente de Assistência Social) e o CNEAS (Cadastro Nacional de Entidades de Assistência Social).",
+    },
+  ] satisfies InstitutionalCredential[],
   contact: {
     whatsappNumber: "5562999844541",
     whatsappDisplay: "(62) 99984-4541",

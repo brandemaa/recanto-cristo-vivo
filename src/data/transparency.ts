@@ -106,12 +106,21 @@ export const transparencyDocuments: TransparencyDocument[] = [
     fileUrl: null,
   },
   {
+    id: "certificacoes-oficiais",
+    title: "Certificações CEBAS, CNEAS, CMDCA, CMAS e Utilidade Pública",
+    category: "Certidões & Conselhos",
+    year: "Vigente",
+    description:
+      "Comprovantes de registro nos conselhos CMDCA e CMAS, títulos de Utilidade Pública Municipal, Estadual e Federal, e reconhecimento pelo Ministério (CEBAS e CNEAS).",
+    fileUrl: null,
+  },
+  {
     id: "certidoes-negativas",
-    title: "Certidões de Regularidade Fiscal e Conselhos Municipais",
+    title: "Certidões de Regularidade Fiscal e Habilitação para Incentivos",
     category: "Certidões & Conselhos",
     year: "2026",
     description:
-      "Conjunto de certidões negativas e registros municipais necessários para editais, convênios e incentivos fiscais.",
+      "Conjunto de certidões negativas federais, estaduais e municipais necessárias para editais, convênios SUAS e projetos com incentivo fiscal (IRPJ/FIA).",
     fileUrl: null,
   },
 ];
@@ -130,7 +139,7 @@ export const governanceFAQ = [
   {
     question: "Empresas ou pessoas físicas podem visitar a sede para auditar ou conhecer o trabalho?",
     answer:
-      "Sim! Transparência também se faz de portas abertas. Recebemos visitas agendadas de doadores, empresas, igrejas e conselhos na Rua Amazonas, Qd. 02, Lt. 03, Chácara Anhanguera C, em Valparaíso de Goiás - GO.",
+      "Sim! Transparência também se faz de portas abertas. Recebemos visitas agendadas de doadores, empresas, igrejas e conselhos na Rua Amazonas, Qd. 02, Lt. 03, Chácaras Anhanguera C, em Valparaíso de Goiás - GO.",
   },
   {
     question: "Como solicitar uma cópia digital de certidões ou relatórios para edital ou compliance?",

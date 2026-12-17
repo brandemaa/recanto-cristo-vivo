@@ -122,6 +122,35 @@ export default function TransparenciaPage() {
             </div>
           </div>
 
+          {/* CERTIFICAÇÕES, CONSELHOS E REDE SUAS */}
+          <div className="rounded-3xl border border-brand-blue/15 bg-white p-6 shadow-warm-lg sm:p-10">
+            <h2 className="font-display text-2xl font-black text-brand-blue">
+              Registros, Conselhos e Certificações Oficiais
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-brand-muted">
+              Habilitações jurídicas e socioassistenciais que respaldam parcerias com
+              o poder público e projetos incentivados para empresas e pessoas físicas.
+            </p>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {siteConfig.credentials.map((cred) => (
+                <div
+                  key={cred.id}
+                  className="rounded-2xl border border-brand-blue/10 bg-brand-cream/60 p-5"
+                >
+                  <span className="inline-block rounded-full bg-brand-blue px-3 py-1 text-[11px] font-extrabold text-white">
+                    {cred.badge}
+                  </span>
+                  <h3 className="mt-3 font-display text-base font-extrabold text-brand-blue">
+                    {cred.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-brand-muted">
+                    {cred.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* APLICAÇÃO DOS RECURSOS */}
           <div className="rounded-3xl border border-brand-blue/15 bg-white p-6 shadow-warm-lg sm:p-10">
             <div className="flex flex-wrap items-center justify-between gap-4">
