@@ -187,7 +187,7 @@ export default function HomePage() {
               À frente do Recanto Cristo Vivo estão{" "}
               <strong className="text-brand-blue">{siteConfig.leaders.names}</strong>,
               dando continuidade a uma obra iniciada em{" "}
-              <strong>{siteConfig.foundedYear}</strong> por Dona Marlene e Delvan.
+              <strong>{siteConfig.foundedYear}</strong> por Dona Marlene e Delvany.
               Hoje atuamos no{" "}
               <strong>Serviço de Convivência e Fortalecimento de Vínculos (SCFV)</strong>{" "}
               da rede <strong>SUAS</strong> (CRAS e CREAS), com registro no{" "}
@@ -196,9 +196,9 @@ export default function HomePage() {
               certificações <strong>CEBAS e CNEAS</strong>.
             </p>
             <figure className="rounded-2xl border-l-4 border-brand-coral-cta bg-white p-5 text-sm italic text-brand-ink shadow-sm">
-              <blockquote>&ldquo;{siteConfig.verses.isaiah.text}&rdquo;</blockquote>
+              <blockquote>&ldquo;{siteConfig.verses.featured.text}&rdquo;</blockquote>
               <figcaption className="mt-1.5 font-bold not-italic text-brand-blue">
-                — <cite className="not-italic">{siteConfig.verses.isaiah.reference}</cite>
+                — <cite className="not-italic">{siteConfig.verses.featured.reference}</cite>
               </figcaption>
             </figure>
 

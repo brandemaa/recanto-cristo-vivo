@@ -12,7 +12,7 @@ export const metadata: Metadata = createPageMetadata({
   title: "Quem Somos",
   path: "/sobre",
   description:
-    "Conheça a história do Recanto Cristo Vivo desde 1985 em Valparaíso de Goiás (Chácaras Anhanguera C): fundação por Dona Marlene e Delvan, atuação na rede SUAS (CRAS/CREAS), SCFV, CMDCA, CMAS, CEBAS e Utilidade Pública.",
+    "Conheça a história do Recanto Cristo Vivo desde 1985 em Valparaíso de Goiás (Chácaras Anhanguera C): fundação por Dona Marlene e Delvany, atuação na rede SUAS (CRAS/CREAS), SCFV, CMDCA, CMAS, CEBAS e Utilidade Pública.",
   keywords: [
     "Quem somos Recanto Cristo Vivo",
     "história Recanto Cristo Vivo",
@@ -144,7 +144,7 @@ export default function SobrePage() {
           <div className="max-w-3xl space-y-3">
             <span className="section-badge">Nossa Trajetória</span>
             <h2 className="font-display text-3xl font-black text-brand-blue sm:text-4xl">
-              De Dona Marlene e Delvan à rede socioassistencial de hoje
+              De Dona Marlene e Delvany à rede socioassistencial de hoje
             </h2>
             <p className="text-base leading-relaxed text-brand-muted">
               A história do Recanto Cristo Vivo nasceu da compaixão prática e evoluiu
@@ -159,11 +159,11 @@ export default function SobrePage() {
                 1985 • Fundação
               </span>
               <h3 className="mt-4 font-display text-xl font-extrabold text-brand-blue">
-                O olhar de Dona Marlene e Delvan
+                O olhar de Dona Marlene e Delvany
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-brand-muted">
                 Em 1985, <strong>Dona Marlene</strong> e seu filho{" "}
-                <strong>Delvan</strong>, profundamente angustiados com o cenário de
+                <strong>Delvany</strong>, profundamente angustiados com o cenário de
                 abandono de crianças no país, decidiram agir e criar um espaço de
                 acolhimento e proteção na região de Valparaíso de Goiás.
               </p>

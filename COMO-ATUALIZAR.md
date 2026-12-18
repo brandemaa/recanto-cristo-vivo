@@ -49,7 +49,18 @@ Abra `src/data/siteConfig.ts`:
 
 - **Notícias e Eventos:** Adicione novos itens no topo do array `newsArticles` em `src/data/news.ts` e salve a imagem de capa em `public/images/eventos/`.
 - **PDFs de Transparência:** Coloque os arquivos `.pdf` dentro de `public/docs/` e atualize o campo `fileUrl` em `src/data/transparency.ts` (ex: `fileUrl: "/docs/balanco-2025.pdf"`).
-- **Equipe e Membros (`/equipe`):** Edite os nomes, cargos e descrições em `src/data/team.ts` (e, se quiser mostrar fotos dos membros, salve em `public/images/equipe/` e preencha `photoUrl`).
+- **Equipe e Conselho (`/equipe`):** Edite os integrantes, cargos e fotos em `src/data/team.ts`. Salve as fotos oficiais quadradas ou verticais em `public/images/equipe/` com os nomes abaixo e preencha o campo `photoUrl` de cada membro:
+
+| Integrante | Cargo | Arquivo em `public/images/equipe/` |
+| --- | --- | --- |
+| Alenio Silva Campos | Diretor Geral | `alenio-silva-campos.jpg` |
+| Edilson Divino do Nascimento | Diretor Executivo | `edilson-divino-do-nascimento.jpg` |
+| Tiago de Souza Lima Mendes | Secretário Executivo | `tiago-de-souza-lima-mendes.jpg` |
+| Fernanda Cristina Rodrigues dos Santos | 1ª Tesoureira | `fernanda-cristina-rodrigues-dos-santos.jpg` |
+| Cleiton Geraldo Felipe | 2º Tesoureiro | `cleiton-geraldo-felipe.jpg` |
+| Leandro Tavares Leles Ferreira | Conselho Consultivo | `leandro-tavares-leles-ferreira.jpg` |
+| Warlen Augusto | Conselho Fiscal | `warlen-augusto.jpg` |
+| José de Souza Lima Júnior | Conselho Fiscal | `jose-de-souza-lima-junior.jpg` |
 - **Financiadores, Parceiros e Apoiadores:** Edite os itens em `src/data/partners.ts` (campo opcional `logoUrl` para logotipos salvos em `public/images/parceiros/`).
 
 ---

@@ -180,13 +180,9 @@ export const siteConfig = {
     },
   ],
   verses: {
-    matthew: {
-      text: "Em verdade vos digo que, sempre que o fizestes a um destes meus pequeninos irmãos, a mim o fizestes.",
-      reference: "Mateus 25:40",
-    },
-    isaiah: {
-      text: "Aprendei a fazer o bem; buscai o que é justo; ajudai o oprimido; fazei justiça ao órfão, defendei a causa da viúva.",
-      reference: "Isaías 1:17",
+    featured: {
+      text: "E não nos cansemos de fazer bem, porque a seu tempo ceifaremos, se não houvermos desfalecido.",
+      reference: "Gálatas 6:9",
     },
   },
 };

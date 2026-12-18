@@ -28,9 +28,9 @@ export function Footer() {
               140 crianças todos os dias.
             </p>
             <figure className="rounded-2xl border border-white/15 bg-white/5 p-4 text-xs italic leading-relaxed text-brand-cream/90">
-              <blockquote>&ldquo;{siteConfig.verses.matthew.text}&rdquo;</blockquote>
+              <blockquote>&ldquo;{siteConfig.verses.featured.text}&rdquo;</blockquote>
               <figcaption className="mt-1.5 font-semibold not-italic text-brand-coral-light">
-                — <cite className="not-italic">{siteConfig.verses.matthew.reference}</cite>
+                — <cite className="not-italic">{siteConfig.verses.featured.reference}</cite>
               </figcaption>
             </figure>
           </div>
